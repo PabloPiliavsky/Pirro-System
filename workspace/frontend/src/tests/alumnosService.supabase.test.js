@@ -77,6 +77,14 @@ runIfSupabase('supabaseAdapter - Gestión de Alumnos y Ficha Médica (Docker Sup
     const updated = await supabaseAdapter.getAlumnoById(target.id_persona)
     expect(updated.peso_kg).toBe(81.2)
     expect(updated.cantidad_dias_rutina).toBe(4)
+
+    // Restaurar datos originales para no contaminar la DB local entre ejecuciones
+    await supabaseAdapter.actualizarAlumno(target.id_persona, {
+      nombre: target.nombre,
+      peso_kg: target.peso_kg,
+      salud_enfermedades: target.salud_enfermedades,
+      cantidad_dias_rutina: target.cantidad_dias_rutina,
+    })
   })
 
   test('REQ-ALU-006: cambiarEstadoAlumno realiza baja lógica y reactivación en Supabase', async () => {

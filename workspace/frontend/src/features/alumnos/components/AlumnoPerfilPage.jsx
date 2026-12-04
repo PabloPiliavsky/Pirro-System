@@ -4,6 +4,7 @@ import { AlumnoPerfilHeader } from './AlumnoPerfilHeader'
 import { AlumnoPerfilBiometria } from './AlumnoPerfilBiometria'
 import { AlumnoPerfilSede } from './AlumnoPerfilSede'
 import { AlumnoPerfilProfesor } from './AlumnoPerfilProfesor'
+import { AntropometriaPanel } from '@/features/antropometria/components/AntropometriaPanel'
 import { VStack } from '@/components/ui/VStack'
 
 export function AlumnoPerfilPage() {
@@ -30,6 +31,13 @@ export function AlumnoPerfilPage() {
     <VStack className="space-y-4 max-w-lg mx-auto p-4 pb-20">
       <AlumnoPerfilHeader perfil={perfil} />
       <AlumnoPerfilBiometria perfil={perfil} />
+      <AntropometriaPanel
+        idPersona={perfil.id_persona}
+        defaultAlturaCm={perfil.altura_cm}
+        defaultPesoKg={perfil.peso_kg}
+        showImc={Boolean(perfil.mostrar_imc)}
+        canManage={false}
+      />
       <AlumnoPerfilSede gimnasio={perfil.gimnasio} />
       <AlumnoPerfilProfesor
         profesor={perfil.profesor}

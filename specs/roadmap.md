@@ -60,6 +60,37 @@
    - **Propósito**:
      - Registro cronológico y seguimiento de mediciones físicas (`id_persona`, `fecha_medicion`, `peso_kg`, `altura_cm`, notas/observaciones) sin sobreescribir el historial histórico.
      - Sincronización automática del valor más reciente en `perfil_alumno` para mantener la ficha actual e IMC base coherentes.
-     - Gráficos interactivos de evolución temporal de peso corporal e IMC accesibles tanto en el modal de ficha del profesor como en el perfil del alumno (`/alumno/perfil`).
+     - Gráficos interactivos de evolución temporal de peso corporal e IMC accesibles tanto en el modal de ficha del profesor, en `/profesor/progreso` como en el perfil del alumno (`/alumno/perfil`).
      - Incorporación de la hoja "Historial Antropométrico" en el generador de reportes `.xlsx` construido en la Feature 007.
    - **Dependencias**: `004-gestion-alumnos` y `007-progreso-y-exportacion-excel`.
+
+9. **`specs/009-imagenes-ejercicios/`**: Imágenes Demostrativas en Catálogo de Ejercicios y Planilla de Entrenamiento (Rol Profesor y Alumno)
+   - **Propósito**:
+     - Permitir al profesor anexar una imagen demostrativa a cada ejercicio del catálogo (subida a Supabase Storage con paridad en modo Mock / data URL o enlace).
+     - Visualizar la imagen de referencia del ejercicio tanto en el catálogo (`/profesor/ejercicios`), el constructor de rutinas (`/profesor/rutinas`) como en la planilla interactiva del alumno (`/alumno/rutinas`) para guiar la técnica de ejecución.
+   - **Dependencias**: `003-gimnasios-y-ejercicios` y `006-planilla-entrenamiento-alumno`.
+
+10. **`specs/010-temporizador-y-ultima-marca/`**: Temporizador de Descanso entre Series y Referencia de "Última Marca" en Vivo (Rol Alumno)
+    - **Propósito**:
+      - Cronómetro de descanso flotante entre series (`45s`, `60s`, `90s`, `120s` o personalizado) con alerta visual/vibración/sonido suave al confirmar cada serie en la planilla móvil sin salir de la aplicación.
+      - Referencia automática de la última marca registrada (*"Última vez: 10r × 32.5kg"*) en cada tarjeta de ejercicio y dentro de `SerieInputModal` para facilitar la sobrecarga progresiva.
+    - **Dependencias**: `006-planilla-entrenamiento-alumno`.
+
+11. **`specs/011-plantillas-rutinas-favoritas/`**: Plantillas de Rutinas Precargadas / Favoritas y Clonación (Rol Profesor)
+    - **Propósito**:
+      - Permitir al profesor guardar rutinas modelo como **plantillas precargadas o favoritas** (ej. *"Torso Fuerza Base"*, *"Piernas Hipertrofia"*) con sus ejercicios, series, repeticiones y notas.
+      - Aplicar una plantilla en 1 clic a cualquier día de un alumno o clonar rutinas existentes manteniendo las advertencias de equipamiento del gimnasio del alumno.
+    - **Dependencias**: `005-constructor-rutinas`.
+
+12. **`specs/012-dashboard-alertas-profesor/`**: Dashboard del Profesor con Alertas de Adherencia y Métricas Semanales (Rol Profesor)
+    - **Propósito**:
+      - Potenciar `/profesor` (`ProfesorHome`) con un tablero operativo de alertas: alumnos que llevan más de 7 días sin registrar entrenamientos, alumnos con alertas médicas activas, total de sesiones registradas en la semana y accesos rápidos a su seguimiento.
+    - **Dependencias**: `006-planilla-entrenamiento-alumno`, `007-progreso-y-exportacion-excel` y `008-historial-antropometrico`.
+
+13. **`specs/013-hardening-produccion-y-pwa/`**: Hardening de Seguridad RLS, Optimización de Bundle, PWA y CI/CD (Puesta en Producción)
+    - **Propósito**:
+      - **Seguridad RLS**: Migración SQL final para eliminar las políticas temporales `*_dev_anon_read` del Stage 001 y auditar el aislamiento estricto por rol (`profesor` vs `alumno`).
+      - **Optimización de Bundle**: Implementar `React.lazy()` en rutas y `manualChunks` en `vite.config.js` para separar librerías pesadas (`xlsx`, `recharts`) y acelerar la carga móvil en el gimnasio.
+      - **PWA (Progressive Web App)**: Configurar `manifest.json` y Service Worker (`vite-plugin-pwa`) para instalar Pirro-System en la pantalla de inicio del celular y soportar uso offline.
+      - **CI/CD y Keep-Alive**: Workflows de GitHub Actions para tests/build automáticos en cada PR y cron cada 72h para evitar la pausa de Supabase Free Tier.
+    - **Dependencias**: Todas las features funcionales previas (`001` a `012`).

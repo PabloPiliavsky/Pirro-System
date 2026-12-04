@@ -19,7 +19,7 @@ export function useProgresoExcel() {
   const [alumnos, setAlumnos] = useState([])
   const [includeInactivos, setIncludeInactivos] = useState(false)
   const [selectedAlumnoId, setSelectedAlumnoId] = useState(null)
-  const [reporte, setReporte] = useState({ alumno: null, rutinas: [], historial: [] })
+  const [reporte, setReporte] = useState({ alumno: null, rutinas: [], historial: [], mediciones: [] })
   const [draftFilters, setDraftFilters] = useState(createInitialFiltersForHistorial)
   const [appliedFilters, setAppliedFilters] = useState(createInitialFiltersForHistorial)
   const [viewMode, setViewMode] = useState('sesiones')
@@ -96,12 +96,20 @@ export function useProgresoExcel() {
   const seriesPlanas = useMemo(() => flattenSesionesToSeries(sesionesFiltradas), [sesionesFiltradas])
   const kpis = useMemo(() => calcularKpisProgreso(sesionesFiltradas), [sesionesFiltradas])
 
+  function reloadReporte() {
+    if (!selectedAlumnoId) return
+    fetchReporteProgresoAlumno(selectedAlumnoId)
+      .then((data) => setReporte(data))
+      .catch(() => {})
+  }
+
   function handleConfirmExport({ columnsSelection, sheetsSelection, exportOnlyFiltered }) {
     const historialToExport = exportOnlyFiltered ? sesionesFiltradas : reporte.historial
     const result = exportAlumnoWorkbookToXlsx({
       alumno: reporte.alumno,
       rutinas: reporte.rutinas,
       historial: historialToExport,
+      mediciones: reporte.mediciones,
       columnsSelection,
       sheetsSelection,
     })
@@ -114,6 +122,7 @@ export function useProgresoExcel() {
     reporte, draftFilters, appliedFilters, hasPendingChanges, viewMode, setViewMode,
     isExportModalOpen, setIsExportModalOpen, lastExportFile, loading,
     rutinasDisponibles, ejerciciosDisponibles, sesionesFiltradas, seriesPlanas, kpis,
-    handleToggleInactivos, handleChangeDraftFilter, handleApplyFilters, handleResetFilters, handleConfirmExport,
+    handleToggleInactivos, handleChangeDraftFilter, handleApplyFilters, handleResetFilters,
+    handleConfirmExport, reloadReporte,
   }
 }

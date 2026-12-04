@@ -172,6 +172,13 @@ const INITIAL_SEED = {
     { id: 5, id_registro_rutina: 1, id_ejercicio: 2, numero_serie: 1, repeticiones_objetivo: '10-12', repeticiones_realizadas: 12, peso_utilizado: 65, comentario_alumno: 'Buen agarre' },
     { id: 6, id_registro_rutina: 1, id_ejercicio: 2, numero_serie: 2, repeticiones_objetivo: '10-12', repeticiones_realizadas: 11, peso_utilizado: 70, comentario_alumno: null },
   ],
+  mediciones_antropometricas: [
+    { id: 1, id_persona: 2, fecha_medicion: '2026-03-10', peso_kg: 82.0, altura_cm: 178, notas: 'Medición inicial al ingreso.' },
+    { id: 2, id_persona: 2, fecha_medicion: '2026-06-15', peso_kg: 80.8, altura_cm: 178, notas: 'Buena recomposición corporal, mantiene fuerza.' },
+    { id: 3, id_persona: 2, fecha_medicion: '2026-10-06', peso_kg: 79.5, altura_cm: 178, notas: 'Descenso sostenido y mejora en tren superior.' },
+    { id: 4, id_persona: 3, fecha_medicion: '2026-05-18', peso_kg: 62.5, altura_cm: 165, notas: 'Evaluación inicial.' },
+    { id: 5, id_persona: 3, fecha_medicion: '2026-09-20', peso_kg: 61.0, altura_cm: 165, notas: 'Excelente estabilidad y tonificación.' },
+  ],
 }
 
 export function createInitialMockDb() {

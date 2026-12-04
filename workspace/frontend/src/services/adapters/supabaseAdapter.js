@@ -5,6 +5,12 @@ import { validateGimnasioPayload } from '../validators/gimnasiosValidator'
 import { validateEjercicioPayload } from '../validators/ejerciciosValidator'
 import { validateAlumnoPayload } from '../validators/alumnosValidator'
 import { validateRutinaPayload } from '../validators/rutinasValidator'
+import { validateMedicionPayload } from '../validators/antropometriaValidator'
+import {
+  fetchMedicionesSupabase,
+  insertMedicionSupabase,
+  deleteMedicionSupabase,
+} from './supabaseAntropometriaAdapter'
 import {
   saveGimnasioSupabase,
   deleteGimnasioSupabase,
@@ -280,6 +286,30 @@ export const supabaseAdapter = {
 
   async getHistorialByAlumno(idAlumno) {
     return fetchHistorialRelacional(getSupabaseClient(), idAlumno)
+  },
+
+  async getMedicionesByAlumno(idPersona) {
+    return fetchMedicionesSupabase(getSupabaseClient(), idPersona)
+  },
+
+  async registrarMedicionAntropometrica(payload) {
+    const validation = validateMedicionPayload(payload)
+    if (!validation.ok) return validation
+    try {
+      const data = await insertMedicionSupabase(getSupabaseClient(), payload)
+      return { ok: true, data }
+    } catch (err) {
+      return { ok: false, error: { code: err.code || 'SUPABASE_ERROR', message: err.message } }
+    }
+  },
+
+  async eliminarMedicionAntropometrica(idMedicion) {
+    try {
+      const success = await deleteMedicionSupabase(getSupabaseClient(), idMedicion)
+      return { ok: success }
+    } catch (err) {
+      return { ok: false, error: { code: err.code || 'SUPABASE_ERROR', message: err.message } }
+    }
   },
 
   async guardarRutinaCompleta(payload) {

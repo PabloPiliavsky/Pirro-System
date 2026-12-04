@@ -7,6 +7,7 @@ import { ProgresoKpiCards } from './ProgresoKpiCards'
 import { ProgresoSesionesView } from './ProgresoSesionesView'
 import { ProgresoTablaSeriesView } from './ProgresoTablaSeriesView'
 import { ExcelExportModal } from './ExcelExportModal'
+import { AntropometriaPanel } from '@/features/antropometria/components/AntropometriaPanel'
 import { VStack } from '@/components/ui/VStack'
 
 export function ProgresoExcelPage() {
@@ -15,7 +16,8 @@ export function ProgresoExcelPage() {
     reporte, draftFilters, appliedFilters, hasPendingChanges, viewMode, setViewMode,
     isExportModalOpen, setIsExportModalOpen, lastExportFile, loading,
     rutinasDisponibles, ejerciciosDisponibles, sesionesFiltradas, seriesPlanas, kpis,
-    handleToggleInactivos, handleChangeDraftFilter, handleApplyFilters, handleResetFilters, handleConfirmExport,
+    handleToggleInactivos, handleChangeDraftFilter, handleApplyFilters, handleResetFilters,
+    handleConfirmExport, reloadReporte,
   } = useProgresoExcel()
 
   if (loading) {
@@ -72,6 +74,17 @@ export function ProgresoExcelPage() {
         <ProgresoSesionesView sesionesFiltradas={sesionesFiltradas} />
       ) : (
         <ProgresoTablaSeriesView seriesPlanas={seriesPlanas} />
+      )}
+
+      {reporte.alumno && (
+        <AntropometriaPanel
+          idPersona={reporte.alumno.id_persona}
+          defaultAlturaCm={reporte.alumno.altura_cm}
+          defaultPesoKg={reporte.alumno.peso_kg}
+          showImc={true}
+          canManage={true}
+          onChanged={reloadReporte}
+        />
       )}
 
       <ExcelExportModal

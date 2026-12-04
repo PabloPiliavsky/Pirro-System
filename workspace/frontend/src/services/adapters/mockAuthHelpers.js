@@ -16,6 +16,7 @@ export function validatePassword(usuario, password) {
   const p = String(password).trim()
   const baseUsername = usuario.nombre_usuario.split('.')[0]
   return (
+    p === 'password123' ||
     p === 'demo123' ||
     p === 'pirro123' ||
     p === `${baseUsername}123` ||

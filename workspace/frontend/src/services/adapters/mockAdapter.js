@@ -6,6 +6,12 @@ import { validateGimnasioPayload } from '../validators/gimnasiosValidator'
 import { validateEjercicioPayload } from '../validators/ejerciciosValidator'
 import { validateAlumnoPayload } from '../validators/alumnosValidator'
 import { validateRutinaPayload } from '../validators/rutinasValidator'
+import { validateMedicionPayload } from '../validators/antropometriaValidator'
+import {
+  buildMedicionesByAlumnoMock,
+  createMedicionAntropometricaMock,
+  deleteMedicionAntropometricaMock,
+} from './mockAntropometriaAdapter'
 import {
   buildAlumnosView,
   buildAlumnoByIdView,
@@ -190,6 +196,26 @@ export const mockAdapter = {
   // TODO: [MOCK-CLEANUP] Eliminar este método mock cuando se retire mockAdapter y se use exclusivamente Supabase.
   async getHistorialByAlumno(idAlumno) {
     return buildHistorialByAlumno(loadMockDb(), idAlumno)
+  },
+
+  async getMedicionesByAlumno(idPersona) {
+    return buildMedicionesByAlumnoMock(loadMockDb(), idPersona)
+  },
+
+  async registrarMedicionAntropometrica(payload) {
+    const validation = validateMedicionPayload(payload)
+    if (!validation.ok) return validation
+    const db = loadMockDb()
+    const data = createMedicionAntropometricaMock(db, payload)
+    saveMockDb(db)
+    return { ok: true, data }
+  },
+
+  async eliminarMedicionAntropometrica(idMedicion) {
+    const db = loadMockDb()
+    const success = deleteMedicionAntropometricaMock(db, idMedicion)
+    saveMockDb(db)
+    return { ok: success }
   },
 
   // TODO: [MOCK-CLEANUP] Eliminar este método mock cuando se retire mockAdapter y se use exclusivamente Supabase.

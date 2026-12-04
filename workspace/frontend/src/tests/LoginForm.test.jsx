@@ -57,7 +57,7 @@ describe('Formulario de Login Unificado (LoginForm)', () => {
 
     expect(handleSubmit).toHaveBeenCalledWith({
       identifier: 'leandro.pirro',
-      password: 'demo123',
+      password: 'password123',
     })
   })
 })
