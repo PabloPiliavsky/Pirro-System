@@ -1,4 +1,4 @@
-// Anchored to REQ-TRN-001, REQ-TRN-003, REQ-TRN-010, REQ-TRN-012, REQ-IMG-007
+// Anchored to REQ-TRN-001, REQ-TRN-003, REQ-TRN-010, REQ-TRN-012, REQ-IMG-007, REQ-TMR-005
 import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -6,9 +6,10 @@ import { HStack } from '@/components/ui/HStack'
 import { VStack } from '@/components/ui/VStack'
 import { SerieCellButton } from './SerieCellButton'
 import { EjercicioImageLightbox } from '@/features/ejercicios/components/EjercicioImageLightbox'
-import { FileText, ZoomIn } from 'lucide-react'
+import { formatLastMarkLabel } from '../utils/lastMarkUtils'
+import { FileText, ZoomIn, History } from 'lucide-react'
 
-export function EjercicioCard({ item, draftSeries, onOpenModal }) {
+export function EjercicioCard({ item, draftSeries, lastMark = null, onOpenModal }) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const seriesIndices = Array.from({ length: item.series_objetivo }, (_, i) => i + 1)
   const imagenUrl = item.ejercicio?.url_imagen || null
@@ -51,6 +52,16 @@ export function EjercicioCard({ item, draftSeries, onOpenModal }) {
                 Ver técnica
               </span>
             </button>
+          )}
+
+          {lastMark && (
+            <div
+              data-testid="ejercicio-last-mark"
+              className="inline-flex items-center gap-1.5 self-start rounded-lg bg-primary/10 border border-primary/25 px-2.5 py-1 text-[11px] font-semibold text-primary"
+            >
+              <History className="size-3.5 shrink-0" />
+              <span>Última vez: {formatLastMarkLabel(lastMark)}</span>
+            </div>
           )}
 
           {item.notas_profesor && (

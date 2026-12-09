@@ -1,12 +1,21 @@
-// Anchored to REQ-TRN-004, REQ-TRN-005, REQ-TRN-010, REQ-TRN-012
+// Anchored to REQ-TRN-004, REQ-TRN-005, REQ-TRN-010, REQ-TRN-012, REQ-TMR-006
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { HStack } from '@/components/ui/HStack'
 import { VStack } from '@/components/ui/VStack'
 import { SerieModalFormFields } from './SerieModalFormFields'
-import { X, Check } from 'lucide-react'
+import { formatLastMarkLabel } from '../utils/lastMarkUtils'
+import { X, Check, History } from 'lucide-react'
 
-export function SerieInputModal({ isOpen, onClose, item, numeroSerie, initialSerie, onSave }) {
+export function SerieInputModal({
+  isOpen,
+  onClose,
+  item,
+  numeroSerie,
+  initialSerie,
+  lastMark = null,
+  onSave,
+}) {
   const [reps, setReps] = useState(10)
   const [peso, setPeso] = useState(0)
   const [comentario, setComentario] = useState('')
@@ -64,6 +73,29 @@ export function SerieInputModal({ isOpen, onClose, item, numeroSerie, initialSer
                 <X className="size-5" />
               </button>
             </HStack>
+
+            {lastMark && (
+              <HStack
+                justify="between"
+                align="center"
+                className="rounded-xl bg-primary/10 border border-primary/25 px-3 py-2 gap-2"
+              >
+                <HStack align="center" className="gap-1.5 text-xs font-semibold text-primary">
+                  <History className="size-3.5 shrink-0" />
+                  <span>Última vez: {formatLastMarkLabel(lastMark)}</span>
+                </HStack>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReps(lastMark.repeticionesRealizadas)
+                    setPeso(lastMark.pesoUtilizado)
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-primary text-primary-foreground text-[11px] font-bold hover:bg-primary/90 transition cursor-pointer shrink-0"
+                >
+                  Cargar marca
+                </button>
+              </HStack>
+            )}
 
             <SerieModalFormFields
               reps={reps}
