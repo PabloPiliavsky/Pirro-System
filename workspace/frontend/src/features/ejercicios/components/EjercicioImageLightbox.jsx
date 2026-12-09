@@ -1,17 +1,28 @@
 // Anchored to REQ-IMG-005, REQ-IMG-006, REQ-IMG-007
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import { HStack } from '@/components/ui/HStack'
 import { VStack } from '@/components/ui/VStack'
 
 export function EjercicioImageLightbox({ isOpen, src, title, subtitle, onClose }) {
+  const closeBtnRef = useRef(null)
+  const previousFocusRef = useRef(null)
+
   useEffect(() => {
     if (!isOpen) return
+    previousFocusRef.current = document.activeElement
+    closeBtnRef.current?.focus()
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+        previousFocusRef.current.focus()
+      }
+    }
   }, [isOpen, onClose])
 
   if (!isOpen || !src) return null
@@ -34,6 +45,7 @@ export function EjercicioImageLightbox({ isOpen, src, title, subtitle, onClose }
             {subtitle && <p className="text-[11px] text-muted-foreground truncate">{subtitle}</p>}
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Cerrar imagen"

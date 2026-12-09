@@ -178,10 +178,20 @@ export const mockAdapter = {
   async guardarEjercicio(payload) {
     const validation = validateEjercicioPayload(payload)
     if (!validation.ok) return validation
-    const db = loadMockDb()
-    const data = saveEjercicioMock(db, payload)
-    saveMockDb(db)
-    return { ok: true, data }
+    try {
+      const db = loadMockDb()
+      const data = saveEjercicioMock(db, payload)
+      saveMockDb(db)
+      return { ok: true, data }
+    } catch (err) {
+      return {
+        ok: false,
+        error: {
+          code: 'MOCK_STORAGE_ERROR',
+          message: err?.message || 'No se pudo guardar el ejercicio en almacenamiento local.',
+        },
+      }
+    }
   },
 
   async eliminarEjercicio(id) {

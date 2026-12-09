@@ -22,12 +22,21 @@ export function useEjercicioForm({ ejercicio, onSave, onClose }) {
   const [submitting, setSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const mountedRef = useRef(true)
+  const uploadSeqRef = useRef(0)
 
   useEffect(() => {
     return () => {
       mountedRef.current = false
+      uploadSeqRef.current += 1
     }
   }, [])
+
+  const handleChangeUrlImagen = (nextUrl) => {
+    uploadSeqRef.current += 1
+    setUploadingImage(false)
+    setImageError('')
+    setUrlImagen(nextUrl)
+  }
 
   const toggleMuscle = (muscle) => {
     setSelectedMuscles((prev) =>
@@ -36,22 +45,23 @@ export function useEjercicioForm({ ejercicio, onSave, onClose }) {
   }
 
   const handleUploadImage = async (file) => {
+    const seq = ++uploadSeqRef.current
     setUploadingImage(true)
     setImageError('')
     try {
       const res = await uploadEjercicioImage(file)
-      if (!mountedRef.current) return
+      if (!mountedRef.current || seq !== uploadSeqRef.current) return
       if (!res.ok) {
         setImageError(res.error?.message || 'No se pudo subir la imagen.')
         return
       }
       setUrlImagen(res.url)
     } catch (err) {
-      if (mountedRef.current) {
+      if (mountedRef.current && seq === uploadSeqRef.current) {
         setImageError(err?.message || 'Error inesperado al subir la imagen.')
       }
     } finally {
-      if (mountedRef.current) setUploadingImage(false)
+      if (mountedRef.current && seq === uploadSeqRef.current) setUploadingImage(false)
     }
   }
 
@@ -91,13 +101,20 @@ export function useEjercicioForm({ ejercicio, onSave, onClose }) {
       estado,
     }
 
-    const res = await onSave(payload)
-    setSubmitting(false)
-
-    if (res.ok) {
-      onClose()
-    } else {
-      setErrorMsg(res.error?.message || 'Error al guardar el ejercicio')
+    try {
+      const res = await onSave(payload)
+      if (!mountedRef.current) return
+      if (res?.ok) {
+        onClose()
+      } else {
+        setErrorMsg(res?.error?.message || 'Error al guardar el ejercicio')
+      }
+    } catch (err) {
+      if (mountedRef.current) {
+        setErrorMsg(err?.message || 'Error inesperado al guardar el ejercicio')
+      }
+    } finally {
+      if (mountedRef.current) setSubmitting(false)
     }
   }
 
@@ -115,7 +132,7 @@ export function useEjercicioForm({ ejercicio, onSave, onClose }) {
     urlVideo,
     setUrlVideo,
     urlImagen,
-    setUrlImagen,
+    setUrlImagen: handleChangeUrlImagen,
     uploadingImage,
     imageError,
     handleUploadImage,
