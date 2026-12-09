@@ -18,20 +18,67 @@ CREATE TABLE IF NOT EXISTS public.mediciones_antropometricas (
 CREATE INDEX IF NOT EXISTS idx_mediciones_antropometricas_persona_fecha
   ON public.mediciones_antropometricas (id_persona, fecha_medicion DESC, id DESC);
 
--- 2. HABILITACIÓN DE ROW LEVEL SECURITY Y POLÍTICAS POR ROL (REQ-ANT-002)
+-- 2. HABILITACIÓN DE ROW LEVEL SECURITY Y POLÍTICAS POR ROL Y CARTERA (REQ-ANT-002)
 ALTER TABLE public.mediciones_antropometricas ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY mediciones_antropometricas_select_policy
   ON public.mediciones_antropometricas
-  FOR SELECT USING (
-    (SELECT public.get_my_role()) = 'profesor'
-    OR id_persona = (SELECT public.get_my_persona_id())
+  FOR SELECT TO authenticated
+  USING (
+    id_persona = (SELECT public.get_my_persona_id())
+    OR (
+      (SELECT public.get_my_role()) = 'profesor'
+      AND EXISTS (
+        SELECT 1 FROM public.perfil_alumno pa
+        WHERE pa.id_persona = mediciones_antropometricas.id_persona
+          AND pa.id_profesor = (SELECT public.get_my_persona_id())
+      )
+    )
   );
 
-CREATE POLICY mediciones_antropometricas_profesor_write_policy
+CREATE POLICY mediciones_antropometricas_profesor_insert_policy
   ON public.mediciones_antropometricas
-  FOR ALL USING ((SELECT public.get_my_role()) = 'profesor')
-  WITH CHECK ((SELECT public.get_my_role()) = 'profesor');
+  FOR INSERT TO authenticated
+  WITH CHECK (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND EXISTS (
+      SELECT 1 FROM public.perfil_alumno pa
+      WHERE pa.id_persona = mediciones_antropometricas.id_persona
+        AND pa.id_profesor = (SELECT public.get_my_persona_id())
+    )
+  );
+
+CREATE POLICY mediciones_antropometricas_profesor_update_policy
+  ON public.mediciones_antropometricas
+  FOR UPDATE TO authenticated
+  USING (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND EXISTS (
+      SELECT 1 FROM public.perfil_alumno pa
+      WHERE pa.id_persona = mediciones_antropometricas.id_persona
+        AND pa.id_profesor = (SELECT public.get_my_persona_id())
+    )
+  )
+  WITH CHECK (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND EXISTS (
+      SELECT 1 FROM public.perfil_alumno pa
+      WHERE pa.id_persona = mediciones_antropometricas.id_persona
+        AND pa.id_profesor = (SELECT public.get_my_persona_id())
+    )
+  );
+
+CREATE POLICY mediciones_antropometricas_profesor_delete_policy
+  ON public.mediciones_antropometricas
+  FOR DELETE TO authenticated
+  USING (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND EXISTS (
+      SELECT 1 FROM public.perfil_alumno pa
+      WHERE pa.id_persona = mediciones_antropometricas.id_persona
+        AND pa.id_profesor = (SELECT public.get_my_persona_id())
+    )
+  );
 
 -- 3. FUNCIÓN Y TRIGGER DE SINCRONIZACIÓN AUTOMÁTICA CON PERFIL_ALUMNO (REQ-ANT-003)
 CREATE OR REPLACE FUNCTION public.sync_perfil_alumno_from_mediciones()
@@ -46,13 +93,20 @@ DECLARE
   v_latest RECORD;
 BEGIN
   IF TG_OP = 'UPDATE' AND OLD.id_persona IS DISTINCT FROM NEW.id_persona THEN
-    v_persona_ids := ARRAY[OLD.id_persona, NEW.id_persona];
+    -- Ordenar IDs para evitar deadlocks en actualizaciones concurrentes
+    v_persona_ids := ARRAY[LEAST(OLD.id_persona, NEW.id_persona), GREATEST(OLD.id_persona, NEW.id_persona)];
   ELSE
     v_persona_ids := ARRAY[COALESCE(NEW.id_persona, OLD.id_persona)];
   END IF;
 
   FOREACH v_id_persona IN ARRAY v_persona_ids
   LOOP
+    -- Bloquear la fila de perfil_alumno antes de leer la última medición para serializar escrituras concurrentes
+    PERFORM 1
+    FROM public.perfil_alumno
+    WHERE id_persona = v_id_persona
+    FOR UPDATE;
+
     SELECT peso_kg, altura_cm
     INTO v_latest
     FROM public.mediciones_antropometricas

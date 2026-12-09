@@ -21,10 +21,11 @@ DROP POLICY IF EXISTS registros_rutina_dev_anon_read ON public.registros_rutina;
 DROP POLICY IF EXISTS detalle_series_dev_anon_read ON public.detalle_series;
 
 -- -----------------------------------------------------------------------------
--- 2. LIMPIAR CONTRASEÑAS EN TEXTO PLANO EN public.usuarios
+-- 2. LIMPIAR CONTRASEÑAS EN TEXTO PLANO EN public.usuarios Y REVOCAR LECTURA
 -- Supabase Auth gestiona hashes criptográficos en auth.users.
 -- -----------------------------------------------------------------------------
 UPDATE public.usuarios SET password_hash = NULL WHERE password_hash IS NOT NULL;
+REVOKE SELECT (password_hash) ON public.usuarios FROM PUBLIC, anon, authenticated;
 
 -- -----------------------------------------------------------------------------
 -- 3. ENDURECER PERMISOS DE FUNCIONES SECURITY DEFINER
@@ -91,7 +92,19 @@ CREATE POLICY usuarios_profesor_update_policy ON public.usuarios
       )
     )
   )
-  WITH CHECK ((SELECT public.get_my_role()) = 'profesor');
+  WITH CHECK (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND (
+      auth_user_id = (SELECT auth.uid())
+      OR EXISTS (
+        SELECT 1
+        FROM public.personas p
+        JOIN public.perfil_alumno pa ON pa.id_persona = p.id
+        WHERE p.id_usuario = usuarios.id
+          AND pa.id_profesor = (SELECT public.get_my_persona_id())
+      )
+    )
+  );
 
 CREATE POLICY usuarios_profesor_delete_policy ON public.usuarios
   FOR DELETE TO authenticated
@@ -134,7 +147,10 @@ CREATE POLICY personas_select_policy ON public.personas
 
 CREATE POLICY personas_profesor_insert_policy ON public.personas
   FOR INSERT TO authenticated
-  WITH CHECK ((SELECT public.get_my_role()) = 'profesor');
+  WITH CHECK (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND rol = 'alumno'
+  );
 
 CREATE POLICY personas_profesor_update_policy ON public.personas
   FOR UPDATE TO authenticated
@@ -149,7 +165,20 @@ CREATE POLICY personas_profesor_update_policy ON public.personas
       )
     )
   )
-  WITH CHECK ((SELECT public.get_my_role()) = 'profesor');
+  WITH CHECK (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND (
+      (id = (SELECT public.get_my_persona_id()) AND rol = 'profesor')
+      OR (
+        rol = 'alumno'
+        AND EXISTS (
+          SELECT 1 FROM public.perfil_alumno pa
+          WHERE pa.id_persona = personas.id
+            AND pa.id_profesor = (SELECT public.get_my_persona_id())
+        )
+      )
+    )
+  );
 
 CREATE POLICY personas_profesor_delete_policy ON public.personas
   FOR DELETE TO authenticated
@@ -178,6 +207,11 @@ CREATE POLICY perfil_alumno_profesor_insert_policy ON public.perfil_alumno
   WITH CHECK (
     (SELECT public.get_my_role()) = 'profesor'
     AND id_profesor = (SELECT public.get_my_persona_id())
+    AND EXISTS (
+      SELECT 1 FROM public.personas p
+      WHERE p.id = perfil_alumno.id_persona
+        AND p.rol = 'alumno'
+    )
   );
 
 CREATE POLICY perfil_alumno_profesor_update_policy ON public.perfil_alumno
@@ -469,9 +503,12 @@ CREATE POLICY detalle_series_insert_policy ON public.detalle_series
     )
   );
 
--- mediciones_antropometricas
+-- mediciones_antropometricas (idempotente sobre políticas creadas en migración 006)
 DROP POLICY IF EXISTS mediciones_antropometricas_select_policy ON public.mediciones_antropometricas;
 DROP POLICY IF EXISTS mediciones_antropometricas_profesor_write_policy ON public.mediciones_antropometricas;
+DROP POLICY IF EXISTS mediciones_antropometricas_profesor_insert_policy ON public.mediciones_antropometricas;
+DROP POLICY IF EXISTS mediciones_antropometricas_profesor_update_policy ON public.mediciones_antropometricas;
+DROP POLICY IF EXISTS mediciones_antropometricas_profesor_delete_policy ON public.mediciones_antropometricas;
 
 CREATE POLICY mediciones_antropometricas_select_policy ON public.mediciones_antropometricas
   FOR SELECT TO authenticated
@@ -1027,13 +1064,17 @@ GRANT EXECUTE ON FUNCTION public.guardar_rutina_completa(jsonb) TO authenticated
 CREATE INDEX IF NOT EXISTS idx_registros_rutina_alumno_fecha
   ON public.registros_rutina (id_alumno, fecha_realizacion DESC, id DESC);
 
--- Reconciliar posibles rutinas activas duplicadas antes de crear el índice único parcial
+-- Reconciliar posibles rutinas activas duplicadas priorizando la del profesor actual del alumno
 WITH ranked AS (
   SELECT
-    id,
-    ROW_NUMBER() OVER (PARTITION BY id_alumno, numero_dia ORDER BY id DESC) AS rn
-  FROM public.rutinas
-  WHERE activa = true
+    r.id,
+    ROW_NUMBER() OVER (
+      PARTITION BY r.id_alumno, r.numero_dia
+      ORDER BY (r.id_profesor = pa.id_profesor) DESC, r.id DESC
+    ) AS rn
+  FROM public.rutinas r
+  JOIN public.perfil_alumno pa ON pa.id_persona = r.id_alumno
+  WHERE r.activa = true
 )
 UPDATE public.rutinas
 SET activa = false

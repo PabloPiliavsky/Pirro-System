@@ -29,10 +29,14 @@ export function ProgresoExcelPage() {
     )
   }
 
+  const isReporteSynced = Boolean(
+    reporte.alumno && Number(reporte.alumno.id_persona) === Number(selectedAlumnoId)
+  )
+
   return (
     <VStack className="gap-4 pb-12">
       <ProgresoPageHeader
-        canExport={Boolean(reporte.alumno)}
+        canExport={isReporteSynced}
         onOpenExport={() => setIsExportModalOpen(true)}
       />
 
@@ -76,19 +80,20 @@ export function ProgresoExcelPage() {
         <ProgresoTablaSeriesView seriesPlanas={seriesPlanas} />
       )}
 
-      {reporte.alumno && (
+      {isReporteSynced && (
         <AntropometriaPanel
+          key={reporte.alumno.id_persona}
           idPersona={reporte.alumno.id_persona}
           defaultAlturaCm={reporte.alumno.altura_cm}
           defaultPesoKg={reporte.alumno.peso_kg}
           showImc={true}
           canManage={true}
-          onChanged={reloadReporte}
+          onChanged={() => reloadReporte(reporte.alumno.id_persona)}
         />
       )}
 
       <ExcelExportModal
-        isOpen={isExportModalOpen}
+        isOpen={isExportModalOpen && isReporteSynced}
         onClose={() => setIsExportModalOpen(false)}
         alumno={reporte.alumno}
         onConfirmExport={handleConfirmExport}

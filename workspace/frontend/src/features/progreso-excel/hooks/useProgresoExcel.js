@@ -27,6 +27,11 @@ export function useProgresoExcel() {
   const [lastExportFile, setLastExportFile] = useState(null)
   const [loading, setLoading] = useState(true)
   const reportRequestIdRef = useRef(0)
+  const selectedAlumnoIdRef = useRef(selectedAlumnoId)
+
+  useEffect(() => {
+    selectedAlumnoIdRef.current = selectedAlumnoId
+  }, [selectedAlumnoId])
 
   const alumnosVisibles = useMemo(
     () => filterAlumnosByEstado(alumnos, includeInactivos),
@@ -105,16 +110,22 @@ export function useProgresoExcel() {
   const seriesPlanas = useMemo(() => flattenSesionesToSeries(sesionesFiltradas), [sesionesFiltradas])
   const kpis = useMemo(() => calcularKpisProgreso(sesionesFiltradas), [sesionesFiltradas])
 
-  const reloadReporte = useCallback(() => {
-    if (!selectedAlumnoId) return
+  const reloadReporte = useCallback((expectedAlumnoId = null) => {
+    const targetId = expectedAlumnoId ?? selectedAlumnoIdRef.current
+    if (!targetId || Number(targetId) !== Number(selectedAlumnoIdRef.current)) return
     const requestId = ++reportRequestIdRef.current
-    fetchReporteProgresoAlumno(selectedAlumnoId)
+    fetchReporteProgresoAlumno(targetId)
       .then((data) => {
-        if (requestId !== reportRequestIdRef.current) return
+        if (
+          requestId !== reportRequestIdRef.current ||
+          Number(targetId) !== Number(selectedAlumnoIdRef.current)
+        ) {
+          return
+        }
         setReporte(data)
       })
       .catch(() => {})
-  }, [selectedAlumnoId])
+  }, [])
 
   function handleConfirmExport({ columnsSelection, sheetsSelection, exportOnlyFiltered }) {
     const historialToExport = exportOnlyFiltered ? sesionesFiltradas : reporte.historial

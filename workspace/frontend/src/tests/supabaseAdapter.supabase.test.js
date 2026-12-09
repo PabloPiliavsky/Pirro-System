@@ -15,10 +15,11 @@ describe.skipIf(!runSupabaseIntegration)(
   'Integración Real Supabase PostgreSQL, RLS y RPC guardar_entrenamiento_batch',
   () => {
     beforeAll(async () => {
-      await supabaseAuthAdapter.login({
+      const loginRes = await supabaseAuthAdapter.login({
         identifier: 'leandro@pirrosystem.com',
         password: 'password123',
       })
+      expect(loginRes.ok).toBe(true)
     })
 
     afterAll(async () => {
