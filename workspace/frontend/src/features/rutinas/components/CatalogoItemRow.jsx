@@ -32,6 +32,15 @@ export function CatalogoItemRow({ ejercicio, gimnasio, ejerciciosDia = [], onAgr
 
   return (
     <div className="bg-secondary/30 hover:bg-secondary/60 border border-border/60 rounded-xl p-3 flex items-center justify-between gap-3 transition-all">
+      {ejercicio.url_imagen && (
+        <img
+          src={ejercicio.url_imagen}
+          alt={ejercicio.nombre}
+          loading="lazy"
+          className="size-12 rounded-lg object-cover border border-border/70 shrink-0"
+        />
+      )}
+
       <div className="space-y-1 min-w-0 flex-1">
         <div className="flex items-center gap-2 flex-wrap">
           <h4 className="text-sm font-bold text-foreground truncate">{ejercicio.nombre}</h4>

@@ -1,13 +1,17 @@
-// Anchored to REQ-TRN-001, REQ-TRN-003, REQ-TRN-010, REQ-TRN-012
+// Anchored to REQ-TRN-001, REQ-TRN-003, REQ-TRN-010, REQ-TRN-012, REQ-IMG-007
+import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { HStack } from '@/components/ui/HStack'
 import { VStack } from '@/components/ui/VStack'
 import { SerieCellButton } from './SerieCellButton'
-import { FileText } from 'lucide-react'
+import { EjercicioImageLightbox } from '@/features/ejercicios/components/EjercicioImageLightbox'
+import { FileText, ZoomIn } from 'lucide-react'
 
 export function EjercicioCard({ item, draftSeries, onOpenModal }) {
+  const [lightboxOpen, setLightboxOpen] = useState(false)
   const seriesIndices = Array.from({ length: item.series_objetivo }, (_, i) => i + 1)
+  const imagenUrl = item.ejercicio?.url_imagen || null
 
   return (
     <Card className="border-border bg-card shadow-sm">
@@ -29,6 +33,26 @@ export function EjercicioCard({ item, draftSeries, onOpenModal }) {
 
       <CardContent className="p-4 pt-1">
         <VStack className="gap-3">
+          {imagenUrl && (
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`Ver técnica de ${item.ejercicio?.nombre || 'ejercicio'}`}
+              className="group relative block w-full h-36 rounded-xl overflow-hidden border border-border bg-secondary/40 cursor-pointer"
+            >
+              <img
+                src={imagenUrl}
+                alt={item.ejercicio?.nombre || 'Demostración de ejercicio'}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-white">
+                <ZoomIn className="size-3.5 text-primary" />
+                Ver técnica
+              </span>
+            </button>
+          )}
+
           {item.notas_profesor && (
             <div className="rounded-lg bg-muted/40 p-2.5 text-xs text-muted-foreground border border-border/50">
               <HStack align="start" className="gap-1.5">
@@ -58,6 +82,14 @@ export function EjercicioCard({ item, draftSeries, onOpenModal }) {
           </div>
         </VStack>
       </CardContent>
+
+      <EjercicioImageLightbox
+        isOpen={lightboxOpen}
+        src={imagenUrl}
+        title={item.ejercicio?.nombre || 'Ejercicio'}
+        subtitle={item.ejercicio?.grupo_muscular}
+        onClose={() => setLightboxOpen(false)}
+      />
     </Card>
   )
 }

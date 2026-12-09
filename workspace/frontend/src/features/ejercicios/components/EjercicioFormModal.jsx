@@ -4,6 +4,7 @@ import { MuscleGroupMultiSelect } from './MuscleGroupMultiSelect'
 import { EjercicioModalHeader } from './EjercicioModalHeader'
 import { EjercicioEquipmentFields } from './EjercicioEquipmentFields'
 import { EjercicioNotesFields } from './EjercicioNotesFields'
+import { EjercicioImageField } from './EjercicioImageField'
 import { EjercicioModalActions } from './EjercicioModalActions'
 import { VStack } from '@/components/ui/VStack'
 
@@ -51,6 +52,14 @@ export function EjercicioFormModal({ ejercicio, equipamientoList, onClose, onSav
             idEqRequerido={form.idEqRequerido}
             setIdEqRequerido={form.setIdEqRequerido}
             equipamientoList={equipamientoList}
+          />
+
+          <EjercicioImageField
+            urlImagen={form.urlImagen}
+            onChangeUrl={form.setUrlImagen}
+            onUploadFile={form.handleUploadImage}
+            uploading={form.uploadingImage}
+            imageError={form.imageError}
           />
 
           <EjercicioNotesFields

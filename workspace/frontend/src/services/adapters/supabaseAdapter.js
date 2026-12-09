@@ -2,7 +2,10 @@
 import { getSupabaseClient } from '../supabaseClient'
 import { validateTrainingBatchPayload } from '../validators/trainingBatchValidator'
 import { validateGimnasioPayload } from '../validators/gimnasiosValidator'
-import { validateEjercicioPayload } from '../validators/ejerciciosValidator'
+import {
+  validateEjercicioPayload,
+  validateEjercicioImageFile,
+} from '../validators/ejerciciosValidator'
 import { validateAlumnoPayload } from '../validators/alumnosValidator'
 import { validateRutinaPayload } from '../validators/rutinasValidator'
 import { validateMedicionPayload } from '../validators/antropometriaValidator'
@@ -16,6 +19,7 @@ import {
   deleteGimnasioSupabase,
   saveEjercicioSupabase,
   deleteEjercicioSupabase,
+  uploadEjercicioImageSupabase,
   saveEquipamientoSupabase,
   createAlumnoSupabase,
   updateAlumnoSupabase,
@@ -281,6 +285,17 @@ export const supabaseAdapter = {
       return { ok: success }
     } catch (err) {
       return { ok: false, error: { code: 'SUPABASE_ERROR', message: err.message } }
+    }
+  },
+
+  async subirImagenEjercicio(file) {
+    const validation = validateEjercicioImageFile(file)
+    if (!validation.ok) return validation
+    try {
+      const { url, path } = await uploadEjercicioImageSupabase(getSupabaseClient(), file)
+      return { ok: true, url, path }
+    } catch (err) {
+      return { ok: false, error: { code: 'SUPABASE_STORAGE_ERROR', message: err.message } }
     }
   },
 

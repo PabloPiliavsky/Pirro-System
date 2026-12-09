@@ -22,6 +22,7 @@ export async function saveEjercicioSupabase(supabase, payload) {
       : null,
     indicaciones: payload.indicaciones || null,
     url_video: payload.url_video || null,
+    url_imagen: payload.url_imagen?.trim() || null,
   }
   if (typeof payload.estado === 'boolean') ejerRow.estado = payload.estado
 
@@ -47,6 +48,53 @@ export async function deleteEjercicioSupabase(supabase, id) {
   const { error } = await supabase.from('ejercicios').update({ estado: false }).eq('id', Number(id))
   if (error) throw error
   return true
+}
+
+const EXERCISE_IMAGES_BUCKET = 'ejercicios-imagenes'
+
+async function fileToUploadBody(file) {
+  if (typeof file.arrayBuffer === 'function') return file.arrayBuffer()
+  if (typeof FileReader !== 'undefined' && file instanceof Blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result)
+      reader.onerror = () => reject(new Error('No se pudo leer el archivo de imagen.'))
+      reader.readAsArrayBuffer(file)
+    })
+  }
+  return file
+}
+
+export async function uploadEjercicioImageSupabase(supabase, file) {
+  const { data: { user }, error: authErr } = await supabase.auth.getUser()
+  if (authErr || !user) {
+    throw authErr || new Error('Debés iniciar sesión para subir imágenes.')
+  }
+
+  const rawExt = String(file.name || '').split('.').pop()?.toLowerCase() || ''
+  const ext = ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(rawExt)
+    ? rawExt
+    : (file.type?.split('/')[1] || 'png')
+  const uniqueId =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+  const path = `${user.id}/${uniqueId}.${ext}`
+
+  const body = await fileToUploadBody(file)
+
+  const { error: uploadError } = await supabase.storage
+    .from(EXERCISE_IMAGES_BUCKET)
+    .upload(path, body, {
+      contentType: file.type,
+      cacheControl: '3600',
+      upsert: true,
+    })
+
+  if (uploadError) throw uploadError
+
+  const { data } = supabase.storage.from(EXERCISE_IMAGES_BUCKET).getPublicUrl(path)
+  return { url: data.publicUrl, path }
 }
 
 export async function saveEquipamientoSupabase(supabase, payload) {
