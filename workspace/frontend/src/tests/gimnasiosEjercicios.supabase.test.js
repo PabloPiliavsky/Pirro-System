@@ -1,4 +1,4 @@
-import { describe, expect, test, beforeAll, afterAll } from 'vitest'
+import { describe, expect, test, beforeEach, afterAll } from 'vitest'
 import { supabaseAdapter } from '@/services/adapters/supabaseAdapter'
 import { supabaseAuthAdapter } from '@/services/adapters/supabaseAuthAdapter'
 import { getSupabaseClient } from '@/services/supabaseClient'
@@ -95,5 +95,48 @@ runIfSupabase('supabaseAdapter - Gimnasios y Ejercicios (Docker Supabase)', () =
     const ejsFinal = await supabaseAdapter.getEjercicios()
     const deleted = ejsFinal.find((e) => e.id === saveRes.data.id)
     expect(deleted.estado).toBe(false)
+  })
+
+  test('REQ-IMG-001, REQ-IMG-003: profesor sube imagen a Storage y alumno no puede subir por RLS', async () => {
+    // 1x1 PNG mínimo válido
+    const pngBytes = new Uint8Array([
+      137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82,
+      0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137,
+      0, 0, 0, 10, 73, 68, 65, 84, 120, 156, 99, 0, 1, 0, 0, 5, 0, 1,
+      13, 10, 45, 180, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130,
+    ])
+    const file = new File([pngBytes], 'demo-tecnica.png', { type: 'image/png' })
+
+    const uploadRes = await supabaseAdapter.subirImagenEjercicio(file)
+    expect(uploadRes.error).toBeUndefined()
+    expect(uploadRes.ok).toBe(true)
+    expect(uploadRes.url).toContain('/storage/v1/object/public/ejercicios-imagenes/')
+
+    const saveRes = await supabaseAdapter.guardarEjercicio({
+      nombre: 'Press con Foto Supabase',
+      grupo_muscular: 'Pectorales',
+      requiere_equipamiento: false,
+      url_imagen: uploadRes.url,
+      estado: true,
+    })
+    expect(saveRes.ok).toBe(true)
+
+    const ejs = await supabaseAdapter.getEjercicios()
+    const created = ejs.find((e) => e.id === saveRes.data.id)
+    expect(created.url_imagen).toBe(uploadRes.url)
+
+    // Cleanup ejercicio y objeto Storage como profesor
+    const sb = getSupabaseClient()
+    await sb.from('ejercicios').delete().eq('id', saveRes.data.id)
+    await sb.storage.from('ejercicios-imagenes').remove([uploadRes.path])
+
+    // Verificar que un alumno NO puede subir imágenes por RLS de Storage
+    const alumnoLogin = await supabaseAuthAdapter.login({
+      identifier: 'martin.gomez@alumno.com',
+      password: 'password123',
+    })
+    expect(alumnoLogin.ok).toBe(true)
+    const deniedRes = await supabaseAdapter.subirImagenEjercicio(file)
+    expect(deniedRes.ok).toBe(false)
   })
 })

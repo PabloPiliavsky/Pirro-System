@@ -1,7 +1,9 @@
-// Anchored to REQ-RUT-005, REQ-RUT-006, REQ-RUT-008
+// Anchored to REQ-RUT-005, REQ-RUT-006, REQ-RUT-008, REQ-IMG-006
+import { useState } from 'react'
 import { checkDisponibilidadEquipamiento } from '../utils/equipamientoChecker'
 import { RutinaEjercicioAcciones } from './RutinaEjercicioAcciones'
 import { RutinaEjercicioCampos } from './RutinaEjercicioCampos'
+import { EjercicioImageLightbox } from '@/features/ejercicios/components/EjercicioImageLightbox'
 
 export function RutinaEjercicioItem({
   item,
@@ -12,6 +14,7 @@ export function RutinaEjercicioItem({
   onMover,
   onEliminar,
 }) {
+  const [lightboxOpen, setLightboxOpen] = useState(false)
   const ej = item.ejercicio || {}
   const statusEq = checkDisponibilidadEquipamiento(ej, gimnasio)
 
@@ -21,6 +24,22 @@ export function RutinaEjercicioItem({
         <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 text-primary text-xs font-black shrink-0">
           #{item.orden}
         </span>
+
+        {ej.url_imagen && (
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={`Ver imagen de ${ej.nombre}`}
+            className="size-12 rounded-lg overflow-hidden border border-slate-700 shrink-0 cursor-pointer hover:border-primary transition"
+          >
+            <img
+              src={ej.url_imagen}
+              alt={ej.nombre}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </button>
+        )}
 
         <div className="space-y-1.5 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -48,6 +67,14 @@ export function RutinaEjercicioItem({
         total={total}
         onMover={onMover}
         onEliminar={onEliminar}
+      />
+
+      <EjercicioImageLightbox
+        isOpen={lightboxOpen}
+        src={ej.url_imagen}
+        title={ej.nombre}
+        subtitle={ej.grupo_muscular}
+        onClose={() => setLightboxOpen(false)}
       />
     </div>
   )

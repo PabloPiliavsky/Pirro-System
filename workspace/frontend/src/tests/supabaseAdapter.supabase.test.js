@@ -4,7 +4,7 @@
 // Se omite automáticamente cuando se trabaja sin Docker (!process.env.RUN_SUPABASE_TESTS)
 // y se ejecuta en vivo al correr: npm run test:supabase
 // =============================================================================
-import { describe, expect, test, beforeAll, afterAll } from 'vitest'
+import { describe, expect, test, beforeEach, afterAll } from 'vitest'
 import { supabaseAdapter } from '@/services/adapters/supabaseAdapter'
 import { supabaseAuthAdapter } from '@/services/adapters/supabaseAuthAdapter'
 import { mockAdapter } from '@/services/adapters/mockAdapter'
@@ -14,7 +14,7 @@ const runSupabaseIntegration = Boolean(process.env.RUN_SUPABASE_TESTS)
 describe.skipIf(!runSupabaseIntegration)(
   'Integración Real Supabase PostgreSQL, RLS y RPC guardar_entrenamiento_batch',
   () => {
-    beforeAll(async () => {
+    beforeEach(async () => {
       const loginRes = await supabaseAuthAdapter.login({
         identifier: 'leandro@pirrosystem.com',
         password: 'password123',

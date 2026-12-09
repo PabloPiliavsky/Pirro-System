@@ -4,6 +4,7 @@ import {
   fetchEjercicios,
   saveEjercicio,
   removeEjercicio,
+  uploadEjercicioImage,
 } from '@/services/ejerciciosService'
 import { mockAdapter } from '@/services/adapters/mockAdapter'
 
@@ -66,5 +67,41 @@ describe('ejerciciosService (Mock Provider)', () => {
     const listAfter = await fetchEjercicios()
     const found = listAfter.find((e) => e.id === target.id)
     expect(found.estado).toBe(false)
+  })
+
+  test('REQ-IMG-002 & REQ-IMG-003: valida archivos/URLs y persiste url_imagen en Mock', async () => {
+    const badMime = new File(['abc'], 'malo.txt', { type: 'text/plain' })
+    const resMime = await uploadEjercicioImage(badMime)
+    expect(resMime.ok).toBe(false)
+    expect(resMime.error.code).toBe('INVALID_IMAGE_TYPE')
+
+    const badUrl = await saveEjercicio({
+      nombre: 'Press XSS',
+      grupo_muscular: 'Pectorales',
+      requiere_equipamiento: false,
+      url_imagen: 'javascript:alert(1)',
+    })
+    expect(badUrl.ok).toBe(false)
+    expect(badUrl.error.code).toBe('INVALID_IMAGE_URL')
+
+    const validFile = new File([new Uint8Array([137, 80, 78, 71])], 'press.png', {
+      type: 'image/png',
+    })
+    const uploadRes = await uploadEjercicioImage(validFile)
+    expect(uploadRes.ok).toBe(true)
+    expect(uploadRes.url).toMatch(/^data:image\/png;base64,/)
+
+    const saveRes = await saveEjercicio({
+      nombre: 'Press con imagen',
+      grupo_muscular: 'Pectorales',
+      requiere_equipamiento: false,
+      url_imagen: uploadRes.url,
+    })
+    expect(saveRes.ok).toBe(true)
+    expect(saveRes.data.url_imagen).toBe(uploadRes.url)
+
+    const list = await fetchEjercicios()
+    const persisted = list.find((e) => e.id === saveRes.data.id)
+    expect(persisted.url_imagen).toBe(uploadRes.url)
   })
 })

@@ -67,6 +67,7 @@ export function saveEjercicioMock(db, payload) {
       : null
     ejercicio.indicaciones = payload.indicaciones || null
     ejercicio.url_video = payload.url_video || null
+    ejercicio.url_imagen = payload.url_imagen?.trim() || null
     if (typeof payload.estado === 'boolean') ejercicio.estado = payload.estado
   } else {
     const nextId = db.ejercicios.reduce((max, e) => Math.max(max, e.id), 0) + 1
@@ -81,6 +82,7 @@ export function saveEjercicioMock(db, payload) {
         : null,
       indicaciones: payload.indicaciones || null,
       url_video: payload.url_video || null,
+      url_imagen: payload.url_imagen?.trim() || null,
       estado: true,
     }
     db.ejercicios.push(ejercicio)
