@@ -1,20 +1,24 @@
-// Anchored to REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-TRN-007, REQ-TRN-010, REQ-TRN-012
-import { useState, useEffect } from 'react'
+// Anchored to REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-TRN-007, REQ-TRN-010, REQ-TRN-012, REQ-TMR-003, REQ-TMR-005, REQ-TMR-006, REQ-TMR-007
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useAuth } from '@/features/auth/context/AuthContext'
-import { getRutinasAlumno } from '@/services/entrenamientoService'
+import { getRutinasAlumno, getHistorialAlumno } from '@/services/entrenamientoService'
 import { useRoutineLocalStorage } from '../hooks/useRoutineLocalStorage'
+import { useRestTimer } from '../hooks/useRestTimer'
+import { extractLastMarksByEjercicio, getLastMarkForSerie } from '../utils/lastMarkUtils'
 import { EntrenamientoHeader } from './EntrenamientoHeader'
 import { EjercicioCard } from './EjercicioCard'
 import { SerieInputModal } from './SerieInputModal'
 import { GuardarBatchStickyBar } from './GuardarBatchStickyBar'
 import { PlanillaFeedbackAlert } from './PlanillaFeedbackAlert'
 import { PlanillaVaciaCard } from './PlanillaVaciaCard'
+import { RestTimerFloatingBar } from './RestTimerFloatingBar'
 import { VStack } from '@/components/ui/VStack'
 
 export function PlanillaEntrenamientoPage() {
   const { user } = useAuth()
-  const idAlumno = user?.idPersona || user?.persona?.id || 2
+  const idAlumno = user?.id_persona ?? user?.idPersona ?? user?.persona?.id ?? 2
   const [rutinas, setRutinas] = useState([])
+  const [historial, setHistorial] = useState([])
   const [selectedRutinaId, setSelectedRutinaId] = useState(null)
   const [fecha, setFecha] = useState(() => new Date().toISOString().slice(0, 10))
   const [modal, setModal] = useState({ isOpen: false, item: null, serieNum: 1 })
@@ -22,13 +26,46 @@ export function PlanillaEntrenamientoPage() {
 
   const { draft, isSaving, saveSerieDraft, updateFechaRealizacion, commitBatch } =
     useRoutineLocalStorage(idAlumno, selectedRutinaId || 0)
+  const restTimer = useRestTimer()
+  const activeAlumnoRef = useRef(idAlumno)
 
   useEffect(() => {
-    getRutinasAlumno(idAlumno).then((data) => {
-      setRutinas(data || [])
-      if (data && data.length > 0) setSelectedRutinaId(data[0].id)
-    })
+    activeAlumnoRef.current = idAlumno
+    return () => {
+      activeAlumnoRef.current = null
+    }
   }, [idAlumno])
+
+  useEffect(() => {
+    let active = true
+    Promise.all([getRutinasAlumno(idAlumno), getHistorialAlumno(idAlumno)])
+      .then(([rutinasData, historialData]) => {
+        if (!active) return
+        setRutinas(rutinasData || [])
+        setHistorial(historialData || [])
+        if (rutinasData && rutinasData.length > 0) setSelectedRutinaId(rutinasData[0].id)
+      })
+      .catch(() => {
+        if (!active) return
+        setRutinas([])
+        setHistorial([])
+      })
+    return () => {
+      active = false
+    }
+  }, [idAlumno])
+
+  const lastMarksMap = useMemo(() => extractLastMarksByEjercicio(historial), [historial])
+
+  const handleSaveSerie = useCallback(
+    (serieData) => {
+      saveSerieDraft(serieData)
+      if (restTimer.autoStart) {
+        restTimer.start()
+      }
+    },
+    [saveSerieDraft, restTimer.autoStart, restTimer.start]
+  )
 
   useEffect(() => {
     setFeedback(null)
@@ -45,8 +82,17 @@ export function PlanillaEntrenamientoPage() {
   }
 
   const handleSaveBatch = async () => {
+    const targetId = idAlumno
     const res = await commitBatch()
+    if (activeAlumnoRef.current !== targetId) return
     setFeedback(res)
+    if (res?.ok) {
+      getHistorialAlumno(targetId)
+        .then((historialData) => {
+          if (activeAlumnoRef.current === targetId) setHistorial(historialData || [])
+        })
+        .catch(() => {})
+    }
   }
 
   if (rutinas.length === 0) return <PlanillaVaciaCard />
@@ -66,12 +112,15 @@ export function PlanillaEntrenamientoPage() {
 
       <PlanillaFeedbackAlert result={feedback} onDismiss={() => setFeedback(null)} />
 
+      <RestTimerFloatingBar timer={restTimer} />
+
       <VStack className="gap-3">
         {(activeRutina?.ejercicios || []).map((item) => (
           <EjercicioCard
             key={item.id}
             item={item}
             draftSeries={draft.series}
+            lastMark={lastMarksMap[Number(item.id_ejercicio)] || null}
             onOpenModal={handleOpenModal}
           />
         ))}
@@ -94,7 +143,11 @@ export function PlanillaEntrenamientoPage() {
             Number(s.idEjercicio) === Number(modal.item?.id_ejercicio) &&
             Number(s.numeroSerie) === Number(modal.serieNum)
         )}
-        onSave={saveSerieDraft}
+        lastMark={getLastMarkForSerie(
+          lastMarksMap[Number(modal.item?.id_ejercicio)],
+          modal.serieNum
+        )}
+        onSave={handleSaveSerie}
       />
     </VStack>
   )

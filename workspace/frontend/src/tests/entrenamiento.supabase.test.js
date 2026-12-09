@@ -2,6 +2,7 @@
 import { describe, expect, test, beforeEach, afterAll } from 'vitest'
 import { supabaseAdapter } from '@/services/adapters/supabaseAdapter'
 import { supabaseAuthAdapter } from '@/services/adapters/supabaseAuthAdapter'
+import { extractLastMarksByEjercicio } from '@/features/training/utils/lastMarkUtils'
 
 const isSupabaseEnabled = process.env.RUN_SUPABASE_TESTS === 'true'
 const runIfSupabase = isSupabaseEnabled ? describe : describe.skip
@@ -77,5 +78,11 @@ runIfSupabase('supabaseAdapter - Planilla y Entrenamiento Batch (Docker Supabase
     expect(sesion).toHaveProperty('series')
     expect(sesion.series.length).toBeGreaterThan(0)
     expect(sesion.series[0].ejercicio).toBeDefined()
+
+    // REQ-TMR-005 & REQ-TMR-007: extracción de última marca desde historial real en Postgres
+    const lastMarks = extractLastMarksByEjercicio(historial)
+    const ejId = Number(sesion.series[0].id_ejercicio)
+    expect(lastMarks[ejId]).toBeDefined()
+    expect(lastMarks[ejId].pesoUtilizado).toBeGreaterThanOrEqual(0)
   })
 })
