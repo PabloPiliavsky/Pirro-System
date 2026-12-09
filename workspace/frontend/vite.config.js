@@ -14,6 +14,22 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('recharts') || id.includes('d3-')) return 'vendor-recharts'
+          if (id.includes('xlsx')) return 'vendor-xlsx'
+          if (id.includes('@supabase')) return 'vendor-supabase'
+          if (id.includes('lucide-react')) return 'vendor-icons'
+          if (id.includes('react-router') || id.includes('react-dom') || id.includes('/react/')) {
+            return 'vendor-react'
+          }
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',

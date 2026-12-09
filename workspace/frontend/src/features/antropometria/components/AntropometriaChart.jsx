@@ -18,10 +18,10 @@ export function AntropometriaChart({ dataAsc = [], showImc = true }) {
       <VStack
         align="center"
         justify="center"
-        className="rounded-xl border border-slate-800 bg-slate-950/70 p-6 text-center gap-1.5"
+        className="rounded-xl border border-border bg-card/70 p-6 text-center gap-1.5"
       >
-        <TrendingUp className="size-6 text-slate-500" />
-        <span className="text-xs font-semibold text-slate-300">
+        <TrendingUp className="size-6 text-muted-foreground" />
+        <span className="text-xs font-semibold text-muted-foreground">
           Sin mediciones antropométricas registradas aún
         </span>
       </VStack>
@@ -32,12 +32,12 @@ export function AntropometriaChart({ dataAsc = [], showImc = true }) {
     <div
       data-testid="antropometria-chart"
       data-show-imc={String(showImc)}
-      className="w-full h-56 rounded-xl border border-slate-800 bg-slate-950/80 p-3"
+      className="w-full h-56 rounded-xl border border-border bg-card/80 p-3"
     >
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={190}>
         <LineChart data={dataAsc} margin={{ top: 8, right: 12, left: -12, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-          <XAxis dataKey="fecha_label" stroke="#94a3b8" tick={{ fontSize: 11 }} />
+          <CartesianGrid yAxisId="peso" strokeDasharray="3 3" stroke="var(--border)" />
+          <XAxis dataKey="fecha_label" stroke="var(--muted-foreground)" tick={{ fontSize: 11 }} />
           <YAxis
             yAxisId="peso"
             stroke="#00ADB5"
@@ -56,11 +56,11 @@ export function AntropometriaChart({ dataAsc = [], showImc = true }) {
           )}
           <Tooltip
             contentStyle={{
-              backgroundColor: '#0f172a',
-              borderColor: '#334155',
+              backgroundColor: 'var(--card)',
+              borderColor: 'var(--border)',
               borderRadius: '0.75rem',
               fontSize: '12px',
-              color: '#f8fafc',
+              color: 'var(--foreground)',
             }}
           />
           <Legend wrapperStyle={{ fontSize: '11px' }} />

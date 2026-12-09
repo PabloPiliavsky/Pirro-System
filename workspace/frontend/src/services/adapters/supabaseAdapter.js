@@ -25,11 +25,13 @@ import {
 } from './supabaseAdapterMutations'
 import { fetchHistorialRelacional } from './supabaseHistorialQueries'
 
+const USUARIOS_PUBLIC_COLUMNS = 'id, auth_user_id, nombre_usuario, email, estado, ultimo_acceso, created_at'
+
 async function fetchAlumnosRelacional(supabase, filterPersonaId = null) {
   let query = supabase
     .from('perfil_alumno')
     .select(
-      '*, persona:personas!perfil_alumno_id_persona_fkey(*, usuario:usuarios(*)), gimnasio:gimnasios(*)'
+      `*, persona:personas!perfil_alumno_id_persona_fkey(*, usuario:usuarios(${USUARIOS_PUBLIC_COLUMNS})), gimnasio:gimnasios(*)`
     )
     .order('id_persona', { ascending: true })
 
@@ -88,22 +90,24 @@ export const supabaseAdapter = {
 
   async getSystemStatusSummary() {
     const supabase = getSupabaseClient()
-    const [alumnos, gimnasios, ejerciciosRes, rutinas, registrosRes, profRes] = await Promise.all([
+    const [alumnos, gimnasios, ejerciciosRes, registrosRes, profRes] = await Promise.all([
       fetchAlumnosRelacional(supabase),
       fetchGimnasiosRelacional(supabase),
       supabase.from('ejercicios').select('*').order('id', { ascending: true }),
-      fetchRutinasRelacional(supabase, 2),
       supabase
         .from('registros_rutina')
         .select('*, series:detalle_series(*)')
         .order('id', { ascending: true }),
       supabase
         .from('personas')
-        .select('*, usuario:usuarios(*)')
+        .select(`*, usuario:usuarios(${USUARIOS_PUBLIC_COLUMNS})`)
         .eq('rol', 'profesor')
         .limit(1)
         .maybeSingle(),
     ])
+
+    const sampleAlumnoId = alumnos[0]?.id_persona
+    const rutinas = sampleAlumnoId ? await fetchRutinasRelacional(supabase, sampleAlumnoId) : []
 
     const ejercicios = ejerciciosRes.data || []
     const registrosRecientes = registrosRes.data || []
@@ -187,7 +191,7 @@ export const supabaseAdapter = {
     if (!alumno) return null
     const { data: profesor } = await supabase
       .from('personas')
-      .select('*, usuario:usuarios(*)')
+      .select(`*, usuario:usuarios(${USUARIOS_PUBLIC_COLUMNS})`)
       .eq('rol', 'profesor')
       .limit(1)
       .maybeSingle()

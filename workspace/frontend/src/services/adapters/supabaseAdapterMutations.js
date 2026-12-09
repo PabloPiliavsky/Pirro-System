@@ -1,46 +1,9 @@
 // Anchored to REQ-GYM-002, REQ-GYM-004, REQ-EJE-002, REQ-EJE-005
 
 export async function saveGimnasioSupabase(supabase, payload) {
-  let gimnasioId = payload.id
-  const gymRow = {
-    nombre: payload.nombre.trim(),
-    direccion: payload.direccion || null,
-    horario_apertura: payload.horario_apertura || null,
-    horario_cierre: payload.horario_cierre || null,
-  }
-  if (typeof payload.estado === 'boolean') gymRow.estado = payload.estado
-
-  if (gimnasioId) {
-    const { data, error } = await supabase
-      .from('gimnasios')
-      .update(gymRow)
-      .eq('id', Number(gimnasioId))
-      .select()
-      .single()
-    if (error) throw error
-  } else {
-    gymRow.id_profesor = 1
-    gymRow.estado = true
-    const { data, error } = await supabase.from('gimnasios').insert(gymRow).select().single()
-    if (error) throw error
-    gimnasioId = data.id
-  }
-
-  if (Array.isArray(payload.equipamientoIds)) {
-    await supabase.from('gimnasio_equipamiento').delete().eq('id_gimnasio', gimnasioId)
-    if (payload.equipamientoIds.length > 0) {
-      const rows = payload.equipamientoIds.map((eqId) => ({
-        id_gimnasio: gimnasioId,
-        id_equipamiento: Number(eqId),
-        cantidad: 1,
-        estado: true,
-      }))
-      const { error: insErr } = await supabase.from('gimnasio_equipamiento').insert(rows)
-      if (insErr) throw insErr
-    }
-  }
-
-  return { id: gimnasioId, ...gymRow }
+  const { data, error } = await supabase.rpc('guardar_gimnasio_completo', { payload })
+  if (error) throw error
+  return data
 }
 
 export async function deleteGimnasioSupabase(supabase, id) {
@@ -67,7 +30,11 @@ export async function saveEjercicioSupabase(supabase, payload) {
     const { error } = await supabase.from('ejercicios').update(ejerRow).eq('id', Number(id))
     if (error) throw error
   } else {
-    ejerRow.id_profesor = 1
+    const { data: myPersonaId, error: idErr } = await supabase.rpc('get_my_persona_id')
+    if (idErr || !myPersonaId) {
+      throw idErr || new Error('No se pudo resolver el profesor autenticado.')
+    }
+    ejerRow.id_profesor = myPersonaId
     ejerRow.estado = true
     const { data, error } = await supabase.from('ejercicios').insert(ejerRow).select().single()
     if (error) throw error
@@ -195,68 +162,9 @@ export async function setAlumnoEstadoSupabase(supabase, idPersona, nuevoEstado) 
 }
 
 export async function saveRutinaCompletaSupabase(supabase, payload) {
-  const idAlumno = Number(payload.id_alumno)
-  const numeroDia = Number(payload.numero_dia)
-  const nombreRutina = payload.nombre_rutina.trim()
-  const ejerciciosInput = Array.isArray(payload.ejercicios) ? payload.ejercicios : []
-
-  let rutinaId = null
-  const { data: existing } = await supabase
-    .from('rutinas')
-    .select('id')
-    .eq('id_alumno', idAlumno)
-    .eq('numero_dia', numeroDia)
-    .maybeSingle()
-
-  if (existing) {
-    rutinaId = existing.id
-    const { error } = await supabase
-      .from('rutinas')
-      .update({ nombre_rutina: nombreRutina, activa: true })
-      .eq('id', rutinaId)
-    if (error) throw error
-  } else {
-    const { data: prof } = await supabase
-      .from('personas')
-      .select('id')
-      .eq('rol', 'profesor')
-      .limit(1)
-      .single()
-    const { data: nueva, error } = await supabase
-      .from('rutinas')
-      .insert({
-        id_alumno: idAlumno,
-        id_profesor: prof?.id || 1,
-        numero_dia: numeroDia,
-        nombre_rutina: nombreRutina,
-        activa: true,
-      })
-      .select()
-      .single()
-    if (error) throw error
-    rutinaId = nueva.id
-  }
-
-  const { error: delErr } = await supabase
-    .from('rutina_ejercicios')
-    .delete()
-    .eq('id_rutina', rutinaId)
-  if (delErr) throw delErr
-
-  if (ejerciciosInput.length > 0) {
-    const rows = ejerciciosInput.map((ej, index) => ({
-      id_rutina: rutinaId,
-      id_ejercicio: Number(ej.id_ejercicio),
-      orden: index + 1,
-      series_objetivo: Number(ej.series_objetivo || 3),
-      repeticiones_objetivo: String(ej.repeticiones_objetivo || '10-12').trim(),
-      notas_profesor: ej.notas_profesor ? String(ej.notas_profesor).trim() : null,
-    }))
-    const { error: insErr } = await supabase.from('rutina_ejercicios').insert(rows)
-    if (insErr) throw insErr
-  }
-
-  return { id: rutinaId, id_alumno: idAlumno, numero_dia: numeroDia }
+  const { data, error } = await supabase.rpc('guardar_rutina_completa', { payload })
+  if (error) throw error
+  return data
 }
 
 export async function deleteRutinaSupabase(supabase, idRutina) {
