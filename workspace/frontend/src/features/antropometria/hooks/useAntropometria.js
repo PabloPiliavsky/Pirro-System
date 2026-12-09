@@ -1,5 +1,5 @@
 // Anchored to REQ-ANT-003, REQ-ANT-004, REQ-ANT-007, REQ-ANT-009
-import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import {
   fetchMedicionesAlumno,
   crearMedicionAntropometrica,
@@ -12,8 +12,10 @@ export function useAntropometria(idPersona, onChanged) {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [errorMsg, setErrorMsg] = useState(null)
+  const requestIdRef = useRef(0)
 
   const reload = useCallback(async () => {
+    const requestId = ++requestIdRef.current
     if (!idPersona) {
       setMediciones([])
       setLoading(false)
@@ -22,16 +24,23 @@ export function useAntropometria(idPersona, onChanged) {
     setLoading(true)
     try {
       const data = await fetchMedicionesAlumno(idPersona)
+      if (requestId !== requestIdRef.current) return
       setMediciones(data || [])
     } catch {
+      if (requestId !== requestIdRef.current) return
       setMediciones([])
     } finally {
-      setLoading(false)
+      if (requestId === requestIdRef.current) {
+        setLoading(false)
+      }
     }
   }, [idPersona])
 
   useEffect(() => {
     reload()
+    return () => {
+      requestIdRef.current += 1
+    }
   }, [reload])
 
   async function registrarMedicion(payload) {

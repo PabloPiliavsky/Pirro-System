@@ -41,24 +41,37 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 DECLARE
+  v_persona_ids BIGINT[];
   v_id_persona BIGINT;
   v_latest RECORD;
 BEGIN
-  v_id_persona := COALESCE(NEW.id_persona, OLD.id_persona);
-
-  SELECT peso_kg, altura_cm
-  INTO v_latest
-  FROM public.mediciones_antropometricas
-  WHERE id_persona = v_id_persona
-  ORDER BY fecha_medicion DESC, id DESC
-  LIMIT 1;
-
-  IF FOUND THEN
-    UPDATE public.perfil_alumno
-    SET peso_kg = v_latest.peso_kg,
-        altura_cm = v_latest.altura_cm
-    WHERE id_persona = v_id_persona;
+  IF TG_OP = 'UPDATE' AND OLD.id_persona IS DISTINCT FROM NEW.id_persona THEN
+    v_persona_ids := ARRAY[OLD.id_persona, NEW.id_persona];
+  ELSE
+    v_persona_ids := ARRAY[COALESCE(NEW.id_persona, OLD.id_persona)];
   END IF;
+
+  FOREACH v_id_persona IN ARRAY v_persona_ids
+  LOOP
+    SELECT peso_kg, altura_cm
+    INTO v_latest
+    FROM public.mediciones_antropometricas
+    WHERE id_persona = v_id_persona
+    ORDER BY fecha_medicion DESC, id DESC
+    LIMIT 1;
+
+    IF FOUND THEN
+      UPDATE public.perfil_alumno
+      SET peso_kg = v_latest.peso_kg,
+          altura_cm = v_latest.altura_cm
+      WHERE id_persona = v_id_persona;
+    ELSE
+      UPDATE public.perfil_alumno
+      SET peso_kg = NULL,
+          altura_cm = NULL
+      WHERE id_persona = v_id_persona;
+    END IF;
+  END LOOP;
 
   RETURN COALESCE(NEW, OLD);
 END;
@@ -89,7 +102,9 @@ FROM public.perfil_alumno pa
 WHERE pa.peso_kg IS NOT NULL
   AND pa.altura_cm IS NOT NULL
   AND pa.peso_kg > 0
+  AND pa.peso_kg < 500
   AND pa.altura_cm > 0
+  AND pa.altura_cm < 300
   AND NOT EXISTS (
     SELECT 1
     FROM public.mediciones_antropometricas ma

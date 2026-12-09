@@ -175,16 +175,28 @@ CREATE POLICY perfil_alumno_select_policy ON public.perfil_alumno
 
 CREATE POLICY perfil_alumno_profesor_insert_policy ON public.perfil_alumno
   FOR INSERT TO authenticated
-  WITH CHECK (id_profesor = (SELECT public.get_my_persona_id()));
+  WITH CHECK (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND id_profesor = (SELECT public.get_my_persona_id())
+  );
 
 CREATE POLICY perfil_alumno_profesor_update_policy ON public.perfil_alumno
   FOR UPDATE TO authenticated
-  USING (id_profesor = (SELECT public.get_my_persona_id()))
-  WITH CHECK (id_profesor = (SELECT public.get_my_persona_id()));
+  USING (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND id_profesor = (SELECT public.get_my_persona_id())
+  )
+  WITH CHECK (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND id_profesor = (SELECT public.get_my_persona_id())
+  );
 
 CREATE POLICY perfil_alumno_profesor_delete_policy ON public.perfil_alumno
   FOR DELETE TO authenticated
-  USING (id_profesor = (SELECT public.get_my_persona_id()));
+  USING (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND id_profesor = (SELECT public.get_my_persona_id())
+  );
 
 -- gimnasios
 DROP POLICY IF EXISTS gimnasios_select_policy ON public.gimnasios;
@@ -475,7 +487,8 @@ CREATE POLICY mediciones_antropometricas_select_policy ON public.mediciones_antr
 CREATE POLICY mediciones_antropometricas_profesor_insert_policy ON public.mediciones_antropometricas
   FOR INSERT TO authenticated
   WITH CHECK (
-    EXISTS (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND EXISTS (
       SELECT 1 FROM public.perfil_alumno pa
       WHERE pa.id_persona = mediciones_antropometricas.id_persona
         AND pa.id_profesor = (SELECT public.get_my_persona_id())
@@ -485,14 +498,16 @@ CREATE POLICY mediciones_antropometricas_profesor_insert_policy ON public.medici
 CREATE POLICY mediciones_antropometricas_profesor_update_policy ON public.mediciones_antropometricas
   FOR UPDATE TO authenticated
   USING (
-    EXISTS (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND EXISTS (
       SELECT 1 FROM public.perfil_alumno pa
       WHERE pa.id_persona = mediciones_antropometricas.id_persona
         AND pa.id_profesor = (SELECT public.get_my_persona_id())
     )
   )
   WITH CHECK (
-    EXISTS (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND EXISTS (
       SELECT 1 FROM public.perfil_alumno pa
       WHERE pa.id_persona = mediciones_antropometricas.id_persona
         AND pa.id_profesor = (SELECT public.get_my_persona_id())
@@ -502,7 +517,8 @@ CREATE POLICY mediciones_antropometricas_profesor_update_policy ON public.medici
 CREATE POLICY mediciones_antropometricas_profesor_delete_policy ON public.mediciones_antropometricas
   FOR DELETE TO authenticated
   USING (
-    EXISTS (
+    (SELECT public.get_my_role()) = 'profesor'
+    AND EXISTS (
       SELECT 1 FROM public.perfil_alumno pa
       WHERE pa.id_persona = mediciones_antropometricas.id_persona
         AND pa.id_profesor = (SELECT public.get_my_persona_id())
@@ -949,7 +965,10 @@ BEGIN
 
   SELECT id INTO v_rutina_id
   FROM public.rutinas
-  WHERE id_alumno = v_id_alumno AND numero_dia = v_numero_dia
+  WHERE id_alumno = v_id_alumno
+    AND numero_dia = v_numero_dia
+    AND id_profesor = v_id_profesor
+  ORDER BY activa DESC, id DESC
   LIMIT 1;
 
   IF v_rutina_id IS NOT NULL THEN
@@ -957,6 +976,10 @@ BEGIN
     SET nombre_rutina = v_nombre_rutina,
         activa = true
     WHERE id = v_rutina_id AND id_profesor = v_id_profesor;
+
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'No tienes permisos para modificar esta rutina.' USING ERRCODE = '42501';
+    END IF;
   ELSE
     INSERT INTO public.rutinas (id_alumno, id_profesor, numero_dia, nombre_rutina, activa)
     VALUES (v_id_alumno, v_id_profesor, v_numero_dia, v_nombre_rutina, true)
@@ -1003,6 +1026,18 @@ GRANT EXECUTE ON FUNCTION public.guardar_rutina_completa(jsonb) TO authenticated
 -- -----------------------------------------------------------------------------
 CREATE INDEX IF NOT EXISTS idx_registros_rutina_alumno_fecha
   ON public.registros_rutina (id_alumno, fecha_realizacion DESC, id DESC);
+
+-- Reconciliar posibles rutinas activas duplicadas antes de crear el índice único parcial
+WITH ranked AS (
+  SELECT
+    id,
+    ROW_NUMBER() OVER (PARTITION BY id_alumno, numero_dia ORDER BY id DESC) AS rn
+  FROM public.rutinas
+  WHERE activa = true
+)
+UPDATE public.rutinas
+SET activa = false
+WHERE id IN (SELECT id FROM ranked WHERE rn > 1);
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_rutinas_alumno_dia_activa
   ON public.rutinas (id_alumno, numero_dia)

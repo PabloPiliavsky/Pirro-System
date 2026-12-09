@@ -97,18 +97,20 @@ export const supabaseAuthAdapter = {
   onAuthStateChange(callback) {
     const supabase = getSupabaseClient()
     let active = true
+    let eventSeq = 0
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
+        const currentSeq = ++eventSeq
         if (!session?.user || event === 'SIGNED_OUT') {
           callback('SIGN_OUT', null)
           return
         }
         // Diferir consultas Supabase fuera del callback de onAuthStateChange para evitar deadlocks en auth lock
         setTimeout(async () => {
-          if (!active) return
+          if (!active || currentSeq !== eventSeq) return
           try {
             const user = await fetchPersonaByAuthUid(supabase, session.user.id)
-            if (!active) return
+            if (!active || currentSeq !== eventSeq) return
             if (!user) {
               callback('SIGN_OUT', null)
               return
@@ -116,7 +118,7 @@ export const supabaseAuthAdapter = {
             callback('SIGN_IN', { token: session.access_token, user })
           } catch (err) {
             console.error('Error resolviendo perfil tras cambio de sesión', err)
-            if (active) callback('SIGN_OUT', null)
+            if (active && currentSeq === eventSeq) callback('SIGN_OUT', null)
           }
         }, 0)
       }
@@ -124,6 +126,7 @@ export const supabaseAuthAdapter = {
     return {
       unsubscribe: () => {
         active = false
+        eventSeq += 1
         subscription.unsubscribe()
       },
     }

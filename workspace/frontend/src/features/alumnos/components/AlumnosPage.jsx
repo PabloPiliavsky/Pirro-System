@@ -20,6 +20,7 @@ export function AlumnosPage() {
     setSelectedGimnasioId,
     statusFilter,
     setStatusFilter,
+    reload,
     handleCreate,
     handleUpdate,
     handleToggleEstado,
@@ -27,9 +28,13 @@ export function AlumnosPage() {
 
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [editingAlumno, setEditingAlumno] = useState(null)
-  const [viewingFichaAlumno, setViewingFichaAlumno] = useState(null)
+  const [viewingFichaAlumnoId, setViewingFichaAlumnoId] = useState(null)
   const [bajaTargetAlumno, setBajaTargetAlumno] = useState(null)
   const [bajaSubmitting, setBajaSubmitting] = useState(false)
+
+  const viewingFichaAlumno = viewingFichaAlumnoId
+    ? alumnos.find((al) => al.id_persona === viewingFichaAlumnoId) || null
+    : null
 
   const handleConfirmarBaja = async (idPersona) => {
     setBajaSubmitting(true)
@@ -59,7 +64,7 @@ export function AlumnosPage() {
         loading={loading}
         error={error}
         alumnos={filteredAlumnos}
-        onVerFicha={(al) => setViewingFichaAlumno(al)}
+        onVerFicha={(al) => setViewingFichaAlumnoId(al.id_persona)}
         onEdit={(al) => setEditingAlumno(al)}
         onSolicitarBaja={(al) => setBajaTargetAlumno(al)}
         onReactivar={(id) => handleToggleEstado(id, true)}
@@ -74,8 +79,9 @@ export function AlumnosPage() {
         gimnasios={gimnasios}
         onCloseCreate={() => setIsCreateOpen(false)}
         onCloseEdit={() => setEditingAlumno(null)}
-        onCloseFicha={() => setViewingFichaAlumno(null)}
+        onCloseFicha={() => setViewingFichaAlumnoId(null)}
         onCloseBaja={() => setBajaTargetAlumno(null)}
+        onFichaUpdated={reload}
         onSaveCreate={handleCreate}
         onSaveEdit={handleUpdate}
         onConfirmBaja={handleConfirmarBaja}

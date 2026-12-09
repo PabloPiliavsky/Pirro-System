@@ -1,5 +1,5 @@
 // Anchored to REQ-PRG-001, REQ-PRG-002, REQ-PRG-003, REQ-PRG-004, REQ-PRG-005, REQ-PRG-012
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { fetchAlumnosProgreso, fetchReporteProgresoAlumno } from '@/services/progresoService'
 import { createInitialFiltersForHistorial } from '../utils/progresoDateUtils'
 import {
@@ -26,6 +26,7 @@ export function useProgresoExcel() {
   const [isExportModalOpen, setIsExportModalOpen] = useState(false)
   const [lastExportFile, setLastExportFile] = useState(null)
   const [loading, setLoading] = useState(true)
+  const reportRequestIdRef = useRef(0)
 
   const alumnosVisibles = useMemo(
     () => filterAlumnosByEstado(alumnos, includeInactivos),
@@ -46,14 +47,22 @@ export function useProgresoExcel() {
 
   useEffect(() => {
     if (!selectedAlumnoId) return
+    const requestId = ++reportRequestIdRef.current
     fetchReporteProgresoAlumno(selectedAlumnoId)
       .then((data) => {
+        if (requestId !== reportRequestIdRef.current) return
         setReporte(data)
         const defaults = createInitialFiltersForHistorial()
         setDraftFilters(defaults)
         setAppliedFilters(defaults)
       })
-      .catch(() => setReporte({ alumno: null, rutinas: [], historial: [] }))
+      .catch(() => {
+        if (requestId !== reportRequestIdRef.current) return
+        setReporte({ alumno: null, rutinas: [], historial: [], mediciones: [] })
+      })
+    return () => {
+      reportRequestIdRef.current += 1
+    }
   }, [selectedAlumnoId])
 
   function handleToggleInactivos(checked) {
@@ -96,12 +105,16 @@ export function useProgresoExcel() {
   const seriesPlanas = useMemo(() => flattenSesionesToSeries(sesionesFiltradas), [sesionesFiltradas])
   const kpis = useMemo(() => calcularKpisProgreso(sesionesFiltradas), [sesionesFiltradas])
 
-  function reloadReporte() {
+  const reloadReporte = useCallback(() => {
     if (!selectedAlumnoId) return
+    const requestId = ++reportRequestIdRef.current
     fetchReporteProgresoAlumno(selectedAlumnoId)
-      .then((data) => setReporte(data))
+      .then((data) => {
+        if (requestId !== reportRequestIdRef.current) return
+        setReporte(data)
+      })
       .catch(() => {})
-  }
+  }, [selectedAlumnoId])
 
   function handleConfirmExport({ columnsSelection, sheetsSelection, exportOnlyFiltered }) {
     const historialToExport = exportOnlyFiltered ? sesionesFiltradas : reporte.historial

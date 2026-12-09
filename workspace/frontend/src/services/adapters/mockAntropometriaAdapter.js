@@ -27,11 +27,14 @@ function syncPerfilAlumnoMock(db, idPersona) {
     ensureMedicionesTable(db).filter((m) => Number(m.id_persona) === Number(idPersona))
   )
   const latest = mediciones[0]
-  if (!latest) return
   const perfil = db.perfil_alumno.find((p) => Number(p.id_persona) === Number(idPersona))
-  if (perfil) {
+  if (!perfil) return
+  if (latest) {
     perfil.peso_kg = Number(latest.peso_kg)
     perfil.altura_cm = Number(latest.altura_cm)
+  } else {
+    perfil.peso_kg = null
+    perfil.altura_cm = null
   }
 }
 
