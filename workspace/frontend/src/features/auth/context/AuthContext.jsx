@@ -1,5 +1,5 @@
 // Anchored to REQ-AUTH-006
-import { createContext, useEffect, useState, useMemo } from 'react'
+import { createContext, useCallback, useEffect, useState, useMemo } from 'react'
 import { authService } from '@/services/authService'
 
 export const AuthContext = createContext(null)
@@ -45,20 +45,20 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
-  const login = async (credentials) => {
+  const login = useCallback(async (credentials) => {
     const res = await authService.login(credentials)
     if (res.ok) {
       setSession(res.session)
       setUser(res.user)
     }
     return res
-  }
+  }, [])
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     await authService.logout()
     setSession(null)
     setUser(null)
-  }
+  }, [])
 
   const value = useMemo(
     () => ({
@@ -70,10 +70,10 @@ export function AuthProvider({ children }) {
       login,
       logout,
     }),
-    [session, user, isLoading]
+    [session, user, isLoading, login, logout]
   )
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return <AuthContext value={value}>{children}</AuthContext>
 }
 
 export { useAuth } from '../hooks/useAuth'

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { HStack } from '@/components/ui/HStack'
 import { VStack } from '@/components/ui/VStack'
 import { DateFilterInput } from './DateFilterInput'
+import { FilterCustomSelect } from './FilterCustomSelect'
 import { ProgresoViewModeToggle } from './ProgresoViewModeToggle'
 import { Filter, RotateCcw, CheckCircle2 } from 'lucide-react'
 
@@ -17,6 +18,22 @@ export function ProgresoFiltersBar({
   viewMode,
   onChangeViewMode,
 }) {
+  const rutinaOptions = [
+    { value: 'all', label: 'Todas las rutinas' },
+    ...rutinasDisponibles.map((r) => ({
+      value: String(r.id),
+      label: `Día ${r.numero_dia} — ${r.nombre_rutina}`,
+    })),
+  ]
+
+  const ejercicioOptions = [
+    { value: 'all', label: 'Todos los ejercicios' },
+    ...ejerciciosDisponibles.map((ej) => ({
+      value: String(ej.id),
+      label: ej.nombre,
+    })),
+  ]
+
   function handleFormSubmit(e) {
     e.preventDefault()
     onApplyFilters()
@@ -59,42 +76,26 @@ export function ProgresoFiltersBar({
               <label htmlFor="filtro-rutina" className="text-xs font-semibold text-slate-400">
                 Rutina
               </label>
-              <select
+              <FilterCustomSelect
                 id="filtro-rutina"
-                aria-label="Filtrar por rutina"
+                ariaLabel="Filtrar por rutina"
                 value={draftFilters.idRutina}
-                onChange={(e) => onChangeDraftFilter('idRutina', e.target.value)}
-                style={{ textAlignLast: 'center' }}
-                className="w-full min-h-10 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-semibold text-white text-center focus:outline-none focus:border-primary cursor-pointer"
-              >
-                <option value="all">Todas las rutinas</option>
-                {rutinasDisponibles.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    Día {r.numero_dia} — {r.nombre_rutina}
-                  </option>
-                ))}
-              </select>
+                options={rutinaOptions}
+                onChange={(val) => onChangeDraftFilter('idRutina', val)}
+              />
             </div>
 
             <div className="lg:col-span-3 flex flex-col gap-1">
               <label htmlFor="filtro-ejercicio" className="text-xs font-semibold text-slate-400">
                 Ejercicio
               </label>
-              <select
+              <FilterCustomSelect
                 id="filtro-ejercicio"
-                aria-label="Filtrar por ejercicio"
+                ariaLabel="Filtrar por ejercicio"
                 value={draftFilters.idEjercicio}
-                onChange={(e) => onChangeDraftFilter('idEjercicio', e.target.value)}
-                style={{ textAlignLast: 'center' }}
-                className="w-full min-h-10 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-semibold text-white text-center focus:outline-none focus:border-primary cursor-pointer"
-              >
-                <option value="all">Todos los ejercicios</option>
-                {ejerciciosDisponibles.map((ej) => (
-                  <option key={ej.id} value={ej.id}>
-                    {ej.nombre}
-                  </option>
-                ))}
-              </select>
+                options={ejercicioOptions}
+                onChange={(val) => onChangeDraftFilter('idEjercicio', val)}
+              />
             </div>
 
             <div className="lg:col-span-2 flex items-center gap-2">

@@ -3,7 +3,12 @@ import {
   FICHA_COLUMNS,
   RUTINAS_COLUMNS,
   HISTORIAL_COLUMNS,
+  ANTROPOMETRIA_COLUMNS,
 } from './excelColumnsConfig'
+import {
+  enrichMedicionesWithMetrics,
+  formatVariacionPeso,
+} from '@/features/antropometria/utils/antropometriaUtils'
 
 export function calculateEdadFromBirthDate(fechaNacimiento, refDate = '2026-10-08') {
   if (!fechaNacimiento) return 'No registrada'
@@ -90,4 +95,22 @@ export function buildHistorialSheetRows(historial, selectedKeys = HISTORIAL_COLU
     }
   }
   return rows
+}
+
+export function buildAntropometriaSheetRows(
+  mediciones,
+  selectedKeys = ANTROPOMETRIA_COLUMNS.map((c) => c.key)
+) {
+  const { descendente } = enrichMedicionesWithMetrics(mediciones)
+  return descendente.map((m) => {
+    const rawMap = {
+      fecha_medicion: m.fecha_medicion,
+      peso_kg: m.peso_kg,
+      altura_cm: m.altura_cm,
+      imc: m.imc ?? '—',
+      variacion_peso_kg: formatVariacionPeso(m.variacion_peso_kg),
+      notas: m.notas || '—',
+    }
+    return projectRowBySelectedColumns(rawMap, ANTROPOMETRIA_COLUMNS, selectedKeys)
+  })
 }

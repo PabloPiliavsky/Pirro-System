@@ -7,6 +7,7 @@ import { ProgresoKpiCards } from './ProgresoKpiCards'
 import { ProgresoSesionesView } from './ProgresoSesionesView'
 import { ProgresoTablaSeriesView } from './ProgresoTablaSeriesView'
 import { ExcelExportModal } from './ExcelExportModal'
+import { AntropometriaPanel } from '@/features/antropometria/components/AntropometriaPanel'
 import { VStack } from '@/components/ui/VStack'
 
 export function ProgresoExcelPage() {
@@ -15,7 +16,8 @@ export function ProgresoExcelPage() {
     reporte, draftFilters, appliedFilters, hasPendingChanges, viewMode, setViewMode,
     isExportModalOpen, setIsExportModalOpen, lastExportFile, loading,
     rutinasDisponibles, ejerciciosDisponibles, sesionesFiltradas, seriesPlanas, kpis,
-    handleToggleInactivos, handleChangeDraftFilter, handleApplyFilters, handleResetFilters, handleConfirmExport,
+    handleToggleInactivos, handleChangeDraftFilter, handleApplyFilters, handleResetFilters,
+    handleConfirmExport, reloadReporte,
   } = useProgresoExcel()
 
   if (loading) {
@@ -27,10 +29,14 @@ export function ProgresoExcelPage() {
     )
   }
 
+  const isReporteSynced = Boolean(
+    reporte.alumno && Number(reporte.alumno.id_persona) === Number(selectedAlumnoId)
+  )
+
   return (
     <VStack className="gap-4 pb-12">
       <ProgresoPageHeader
-        canExport={Boolean(reporte.alumno)}
+        canExport={isReporteSynced}
         onOpenExport={() => setIsExportModalOpen(true)}
       />
 
@@ -74,8 +80,20 @@ export function ProgresoExcelPage() {
         <ProgresoTablaSeriesView seriesPlanas={seriesPlanas} />
       )}
 
+      {isReporteSynced && (
+        <AntropometriaPanel
+          key={reporte.alumno.id_persona}
+          idPersona={reporte.alumno.id_persona}
+          defaultAlturaCm={reporte.alumno.altura_cm}
+          defaultPesoKg={reporte.alumno.peso_kg}
+          showImc={true}
+          canManage={true}
+          onChanged={() => reloadReporte(reporte.alumno.id_persona)}
+        />
+      )}
+
       <ExcelExportModal
-        isOpen={isExportModalOpen}
+        isOpen={isExportModalOpen && isReporteSynced}
         onClose={() => setIsExportModalOpen(false)}
         alumno={reporte.alumno}
         onConfirmExport={handleConfirmExport}

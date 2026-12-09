@@ -128,9 +128,9 @@ ON CONFLICT (id) DO NOTHING;
 -- 1. USUARIOS (1 Profesor + 2 Alumnos)
 INSERT INTO public.usuarios (id, auth_user_id, nombre_usuario, email, password_hash, estado, ultimo_acceso)
 VALUES
-  (1, '11111111-1111-4111-8111-111111111111', 'leandro.pirro', 'leandro@pirrosystem.com', 'hashed_demo_profesor', true, '2026-10-08T10:00:00Z'),
-  (2, '22222222-2222-4222-8222-222222222222', 'martin.gomez', 'martin.gomez@alumno.com', 'hashed_demo_alumno1', true, '2026-10-08T14:30:00Z'),
-  (3, '33333333-3333-4333-8333-333333333333', 'lucia.fernandez', 'lucia.fernandez@alumno.com', 'hashed_demo_alumno2', true, '2026-10-07T19:15:00Z')
+  (1, '11111111-1111-4111-8111-111111111111', 'leandro.pirro', 'leandro@pirrosystem.com', NULL, true, '2026-10-08T10:00:00Z'),
+  (2, '22222222-2222-4222-8222-222222222222', 'martin.gomez', 'martin.gomez@alumno.com', NULL, true, '2026-10-08T14:30:00Z'),
+  (3, '33333333-3333-4333-8333-333333333333', 'lucia.fernandez', 'lucia.fernandez@alumno.com', NULL, true, '2026-10-07T19:15:00Z')
 ON CONFLICT (id) DO NOTHING;
 
 -- 2. PERSONAS (Vínculo 1:1 con usuarios + definición de rol)
@@ -226,6 +226,16 @@ VALUES
   (6, 1, 2, 2, '10-12', 11, 70.00, NULL)
 ON CONFLICT (id) DO NOTHING;
 
+-- 11. MEDICIONES ANTROPOMÉTRICAS INICIALES (Para supabase db reset limpio)
+INSERT INTO public.mediciones_antropometricas (id, id_persona, fecha_medicion, peso_kg, altura_cm, notas)
+VALUES
+  (1, 2, '2026-03-10', 81.20, 178.00, 'Evaluación inicial de ingreso.'),
+  (2, 2, '2026-06-15', 80.10, 178.00, 'Control trimestral — buena recomposición.'),
+  (3, 2, '2026-10-06', 79.50, 178.00, 'Control actual — fuerza base consolidada.'),
+  (4, 3, '2026-05-18', 62.50, 165.00, 'Evaluación inicial de ingreso.'),
+  (5, 3, '2026-10-05', 61.00, 165.00, 'Control actual — estabilidad de core mejorada.')
+ON CONFLICT (id) DO NOTHING;
+
 -- Ajustar secuencias de PostgreSQL
 SELECT setval('public.usuarios_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.usuarios));
 SELECT setval('public.personas_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.personas));
@@ -237,3 +247,4 @@ SELECT setval('public.rutinas_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.
 SELECT setval('public.rutina_ejercicios_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.rutina_ejercicios));
 SELECT setval('public.registros_rutina_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.registros_rutina));
 SELECT setval('public.detalle_series_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.detalle_series));
+SELECT setval('public.mediciones_antropometricas_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.mediciones_antropometricas));

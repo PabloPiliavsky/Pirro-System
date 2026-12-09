@@ -8,19 +8,14 @@ async function resolveEmail(supabase, identifier) {
     p_identifier: clean,
   })
   if (!error && data) return data
-  const { data: userRow } = await supabase
-    .from('usuarios')
-    .select('email')
-    .ilike('nombre_usuario', clean)
-    .single()
-  return userRow?.email || null
+  return null
 }
 
 async function fetchPersonaByAuthUid(supabase, authUid) {
   const { data: usuario, error } = await supabase
     .from('usuarios')
     .select(
-      '*, personas(*, perfil_alumno:perfil_alumno!perfil_alumno_id_persona_fkey(*, gimnasio:gimnasios(*)))'
+      'id, auth_user_id, nombre_usuario, email, estado, ultimo_acceso, created_at, personas(*, perfil_alumno:perfil_alumno!perfil_alumno_id_persona_fkey(*, gimnasio:gimnasios(*)))'
     )
     .eq('auth_user_id', authUid)
     .single()
@@ -101,16 +96,39 @@ export const supabaseAuthAdapter = {
 
   onAuthStateChange(callback) {
     const supabase = getSupabaseClient()
+    let active = true
+    let eventSeq = 0
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        if (!session?.user) {
+      (event, session) => {
+        const currentSeq = ++eventSeq
+        if (!session?.user || event === 'SIGNED_OUT') {
           callback('SIGN_OUT', null)
           return
         }
-        const user = await fetchPersonaByAuthUid(supabase, session.user.id)
-        callback('SIGN_IN', { token: session.access_token, user })
+        // Diferir consultas Supabase fuera del callback de onAuthStateChange para evitar deadlocks en auth lock
+        setTimeout(async () => {
+          if (!active || currentSeq !== eventSeq) return
+          try {
+            const user = await fetchPersonaByAuthUid(supabase, session.user.id)
+            if (!active || currentSeq !== eventSeq) return
+            if (!user) {
+              callback('SIGN_OUT', null)
+              return
+            }
+            callback('SIGN_IN', { token: session.access_token, user })
+          } catch (err) {
+            console.error('Error resolviendo perfil tras cambio de sesión', err)
+            if (active && currentSeq === eventSeq) callback('SIGN_OUT', null)
+          }
+        }, 0)
       }
     )
-    return { unsubscribe: () => subscription.unsubscribe() }
+    return {
+      unsubscribe: () => {
+        active = false
+        eventSeq += 1
+        subscription.unsubscribe()
+      },
+    }
   },
 }

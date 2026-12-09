@@ -20,11 +20,12 @@ runIfSupabase('supabaseAdapter - Progreso y Exportación Excel (Docker Supabase)
     await supabaseAuthAdapter.logout()
   })
 
-  test('REQ-PRG-001, REQ-PRG-008: el profesor recupera ficha, rutinas e historial desde Supabase y construye el libro Excel de 3 hojas', async () => {
-    const [alumno, rutinas, historial] = await Promise.all([
+  test('REQ-PRG-001, REQ-PRG-008, REQ-ANT-008: el profesor recupera ficha, rutinas, historial y mediciones desde Supabase y construye el libro Excel de 4 hojas', async () => {
+    const [alumno, rutinas, historial, mediciones] = await Promise.all([
       supabaseAdapter.getAlumnoById(2),
       supabaseAdapter.getRutinasByAlumno(2),
       supabaseAdapter.getHistorialByAlumno(2),
+      supabaseAdapter.getMedicionesByAlumno(2),
     ])
 
     expect(alumno).not.toBeNull()
@@ -32,12 +33,15 @@ runIfSupabase('supabaseAdapter - Progreso y Exportación Excel (Docker Supabase)
     expect(Array.isArray(rutinas)).toBe(true)
     expect(Array.isArray(historial)).toBe(true)
     expect(historial.length).toBeGreaterThan(0)
+    expect(Array.isArray(mediciones)).toBe(true)
+    expect(mediciones.length).toBeGreaterThan(0)
 
-    const wb = buildAlumnoWorkbook({ alumno, rutinas, historial })
+    const wb = buildAlumnoWorkbook({ alumno, rutinas, historial, mediciones })
     expect(wb.SheetNames).toEqual([
       'Ficha del Alumno',
       'Rutinas Semanales',
       'Historial de Entrenamientos',
+      'Historial Antropométrico',
     ])
 
     const sheetFicha = XLSX.utils.sheet_to_json(wb.Sheets['Ficha del Alumno'])

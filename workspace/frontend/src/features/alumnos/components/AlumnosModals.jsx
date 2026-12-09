@@ -14,6 +14,7 @@ export function AlumnosModals({
   onCloseEdit,
   onCloseFicha,
   onCloseBaja,
+  onFichaUpdated,
   onSaveCreate,
   onSaveEdit,
   onConfirmBaja,
@@ -42,6 +43,7 @@ export function AlumnosModals({
         <FichaMedicaModal
           alumno={viewingFichaAlumno}
           onClose={onCloseFicha}
+          onUpdated={onFichaUpdated}
         />
       )}
 

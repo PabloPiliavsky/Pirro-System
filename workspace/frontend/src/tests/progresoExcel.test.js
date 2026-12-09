@@ -64,23 +64,26 @@ describe('progresoService & excelBuilder (Unit & Contract)', () => {
     expect(planas[0].nombre_ejercicio).toBe('Press Plano con Mancuernas')
   })
 
-  test('REQ-PRG-008, REQ-PRG-010, REQ-PRG-011: buildAlumnoWorkbook genera las 3 hojas exactas sin exponer IDs internos', async () => {
+  test('REQ-PRG-008, REQ-PRG-010, REQ-PRG-011, REQ-ANT-008: buildAlumnoWorkbook genera las 4 hojas exactas sin exponer IDs internos', async () => {
     const reporte = await fetchReporteProgresoAlumno(2)
     const wb = buildAlumnoWorkbook({
       alumno: reporte.alumno,
       rutinas: reporte.rutinas,
       historial: reporte.historial,
+      mediciones: reporte.mediciones,
     })
 
     expect(wb.SheetNames).toEqual([
       'Ficha del Alumno',
       'Rutinas Semanales',
       'Historial de Entrenamientos',
+      'Historial Antropométrico',
     ])
 
     const sheet1 = XLSX.utils.sheet_to_json(wb.Sheets['Ficha del Alumno'])
     const sheet2 = XLSX.utils.sheet_to_json(wb.Sheets['Rutinas Semanales'])
     const sheet3 = XLSX.utils.sheet_to_json(wb.Sheets['Historial de Entrenamientos'])
+    const sheet4 = XLSX.utils.sheet_to_json(wb.Sheets['Historial Antropométrico'])
 
     expect(sheet1[0]['Nombre y Apellido']).toBe('Martín Gómez')
     expect(sheet1[0]).not.toHaveProperty('id_persona')
@@ -95,6 +98,13 @@ describe('progresoService & excelBuilder (Unit & Contract)', () => {
     expect(sheet3[0]).toHaveProperty('Fecha Realización')
     expect(sheet3[0]).toHaveProperty('Peso (kg)')
     expect(sheet3[0]).not.toHaveProperty('client_submission_id')
+
+    expect(sheet4.length).toBeGreaterThan(0)
+    expect(sheet4[0]).toHaveProperty('Fecha Medición')
+    expect(sheet4[0]).toHaveProperty('Peso (kg)')
+    expect(sheet4[0]).toHaveProperty('IMC')
+    expect(sheet4[0]).toHaveProperty('Variación Peso (kg)')
+    expect(sheet4[0]).not.toHaveProperty('id_persona')
 
     const fileName = buildExcelFileName(reporte.alumno, '2026-10-08')
     expect(fileName).toBe('Pirro_Alumno_Martin_Gomez_2026-10-08.xlsx')
@@ -119,11 +129,13 @@ describe('progresoService & excelBuilder (Unit & Contract)', () => {
       alumno: reporte.alumno,
       rutinas: reporte.rutinas,
       historial: reporte.historial,
-      sheetsSelection: { ficha: true, rutinas: false, historial: true },
+      mediciones: reporte.mediciones,
+      sheetsSelection: { ficha: true, rutinas: false, historial: true, antropometria: true },
     })
     expect(wbWithoutRutinas.SheetNames).toEqual([
       'Ficha del Alumno',
       'Historial de Entrenamientos',
+      'Historial Antropométrico',
     ])
   })
 })

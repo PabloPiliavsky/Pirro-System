@@ -7,6 +7,7 @@ import {
   FICHA_COLUMNS,
   RUTINAS_COLUMNS,
   HISTORIAL_COLUMNS,
+  ANTROPOMETRIA_COLUMNS,
   createDefaultColumnsSelection,
   createDefaultSheetsSelection,
 } from '../utils/excelColumnsConfig'
@@ -18,6 +19,7 @@ const SHEETS_META = [
   { key: 'ficha', title: 'Hoja 1: Ficha del Alumno', columns: FICHA_COLUMNS },
   { key: 'rutinas', title: 'Hoja 2: Rutinas Semanales', columns: RUTINAS_COLUMNS },
   { key: 'historial', title: 'Hoja 3: Historial de Entrenamientos', columns: HISTORIAL_COLUMNS },
+  { key: 'antropometria', title: 'Hoja 4: Historial Antropométrico', columns: ANTROPOMETRIA_COLUMNS },
 ]
 
 export function ExcelExportModal({ isOpen, onClose, alumno, onConfirmExport, hasActiveFilters }) {
@@ -95,7 +97,7 @@ export function ExcelExportModal({ isOpen, onClose, alumno, onConfirmExport, has
                   activeTab === 'all' ? 'bg-primary text-primary-foreground' : 'text-slate-400 hover:text-white'
                 }`}
               >
-                Ver Todas Juntas (3)
+                Ver Todas Juntas (4)
               </button>
               {SHEETS_META.map((s) => (
                 <button

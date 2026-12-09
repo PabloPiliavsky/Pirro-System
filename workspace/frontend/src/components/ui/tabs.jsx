@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 // Anchored to REQ-FND-001, REQ-FND-002
@@ -8,15 +8,23 @@ export function Tabs({ defaultValue, value: controlledValue, onValueChange, clas
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue || '')
   const activeValue = controlledValue !== undefined ? controlledValue : uncontrolledValue
 
-  function handleValueChange(nextValue) {
-    setUncontrolledValue(nextValue)
-    if (onValueChange) onValueChange(nextValue)
-  }
+  const handleValueChange = useCallback(
+    (nextValue) => {
+      setUncontrolledValue(nextValue)
+      if (onValueChange) onValueChange(nextValue)
+    },
+    [onValueChange]
+  )
+
+  const contextValue = useMemo(
+    () => ({ value: activeValue, onValueChange: handleValueChange }),
+    [activeValue, handleValueChange]
+  )
 
   return (
-    <TabsContext.Provider value={{ value: activeValue, onValueChange: handleValueChange }}>
+    <TabsContext value={contextValue}>
       <div className={cn('flex flex-col gap-4', className)}>{children}</div>
-    </TabsContext.Provider>
+    </TabsContext>
   )
 }
 

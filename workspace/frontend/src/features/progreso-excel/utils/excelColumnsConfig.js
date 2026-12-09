@@ -1,4 +1,4 @@
-// Anchored to REQ-PRG-008, REQ-PRG-009, REQ-PRG-010
+// Anchored to REQ-PRG-008, REQ-PRG-009, REQ-PRG-010, REQ-ANT-008
 export const FICHA_COLUMNS = [
   { key: 'nombre_apellido', label: 'Nombre y Apellido', defaultChecked: true },
   { key: 'edad', label: 'Edad', defaultChecked: true },
@@ -32,11 +32,21 @@ export const HISTORIAL_COLUMNS = [
   { key: 'comentario_alumno', label: 'Comentario Alumno', defaultChecked: true },
 ]
 
+export const ANTROPOMETRIA_COLUMNS = [
+  { key: 'fecha_medicion', label: 'Fecha Medición', defaultChecked: true },
+  { key: 'peso_kg', label: 'Peso (kg)', defaultChecked: true },
+  { key: 'altura_cm', label: 'Altura (cm)', defaultChecked: true },
+  { key: 'imc', label: 'IMC', defaultChecked: true },
+  { key: 'variacion_peso_kg', label: 'Variación Peso (kg)', defaultChecked: true },
+  { key: 'notas', label: 'Notas', defaultChecked: true },
+]
+
 export function createDefaultColumnsSelection() {
   return {
     ficha: FICHA_COLUMNS.map((c) => c.key),
     rutinas: RUTINAS_COLUMNS.map((c) => c.key),
     historial: HISTORIAL_COLUMNS.map((c) => c.key),
+    antropometria: ANTROPOMETRIA_COLUMNS.map((c) => c.key),
   }
 }
 
@@ -45,5 +55,6 @@ export function createDefaultSheetsSelection() {
     ficha: true,
     rutinas: true,
     historial: true,
+    antropometria: true,
   }
 }
