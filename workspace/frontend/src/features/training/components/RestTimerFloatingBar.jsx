@@ -27,10 +27,10 @@ export function RestTimerFloatingBar({ timer }) {
   return (
     <div
       data-testid="rest-timer-bar"
-      className={`rounded-2xl border p-3 shadow-sm transition-colors ${
+      className={`sticky top-16 z-30 rounded-2xl border p-3 shadow-md backdrop-blur-md transition-colors ${
         timer.status === 'finished'
-          ? 'border-emerald-500/50 bg-emerald-500/10'
-          : 'border-border bg-card'
+          ? 'border-emerald-500/50 bg-emerald-500/15'
+          : 'border-border bg-card/95'
       }`}
     >
       <VStack className="gap-2.5">

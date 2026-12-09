@@ -28,6 +28,7 @@ export function PlanillaEntrenamientoPage() {
     useRoutineLocalStorage(idAlumno, selectedRutinaId || 0)
   const restTimer = useRestTimer()
   const activeAlumnoRef = useRef(idAlumno)
+  const historyReqSeqRef = useRef(0)
 
   useEffect(() => {
     activeAlumnoRef.current = idAlumno
@@ -38,18 +39,26 @@ export function PlanillaEntrenamientoPage() {
 
   useEffect(() => {
     let active = true
-    Promise.all([getRutinasAlumno(idAlumno), getHistorialAlumno(idAlumno)])
-      .then(([rutinasData, historialData]) => {
+    const historySeq = ++historyReqSeqRef.current
+    setHistorial([])
+    setModal({ isOpen: false, item: null, serieNum: 1 })
+
+    Promise.allSettled([getRutinasAlumno(idAlumno), getHistorialAlumno(idAlumno)]).then(
+      ([rutinasRes, historialRes]) => {
         if (!active) return
-        setRutinas(rutinasData || [])
-        setHistorial(historialData || [])
-        if (rutinasData && rutinasData.length > 0) setSelectedRutinaId(rutinasData[0].id)
-      })
-      .catch(() => {
-        if (!active) return
-        setRutinas([])
-        setHistorial([])
-      })
+        if (rutinasRes.status === 'fulfilled') {
+          const rutinasData = rutinasRes.value || []
+          setRutinas(rutinasData)
+          setSelectedRutinaId(rutinasData.length > 0 ? rutinasData[0].id : null)
+        } else {
+          setRutinas([])
+          setSelectedRutinaId(null)
+        }
+        if (historySeq === historyReqSeqRef.current) {
+          setHistorial(historialRes.status === 'fulfilled' ? historialRes.value || [] : [])
+        }
+      }
+    )
     return () => {
       active = false
     }
@@ -87,9 +96,12 @@ export function PlanillaEntrenamientoPage() {
     if (activeAlumnoRef.current !== targetId) return
     setFeedback(res)
     if (res?.ok) {
+      const historySeq = ++historyReqSeqRef.current
       getHistorialAlumno(targetId)
         .then((historialData) => {
-          if (activeAlumnoRef.current === targetId) setHistorial(historialData || [])
+          if (activeAlumnoRef.current === targetId && historySeq === historyReqSeqRef.current) {
+            setHistorial(historialData || [])
+          }
         })
         .catch(() => {})
     }

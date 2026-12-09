@@ -121,6 +121,11 @@ export function useRestTimer() {
       : remainingSeconds
     endTimeRef.current = null
     setRemainingSeconds(nextRemaining)
+    if (nextRemaining === 0) {
+      setStatus('finished')
+      triggerCompletionAlert(soundEnabledRef.current)
+      return
+    }
     setStatus('paused')
   }, [status, remainingSeconds])
 
