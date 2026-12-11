@@ -51,7 +51,7 @@ export function SerieInputModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm">
       <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-5 shadow-2xl animate-in fade-in zoom-in-95">
-        <form onSubmit={handleConfirm}>
+        <form onSubmit={handleConfirm} autoComplete="off">
           <VStack className="gap-4">
             <HStack justify="between" align="start">
               <VStack className="gap-0.5">
