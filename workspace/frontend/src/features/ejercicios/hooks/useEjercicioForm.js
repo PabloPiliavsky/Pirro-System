@@ -25,6 +25,7 @@ export function useEjercicioForm({ ejercicio, onSave, onClose }) {
   const uploadSeqRef = useRef(0)
 
   useEffect(() => {
+    mountedRef.current = true
     return () => {
       mountedRef.current = false
       uploadSeqRef.current += 1
