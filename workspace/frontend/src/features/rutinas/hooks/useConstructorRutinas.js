@@ -104,6 +104,27 @@ export function useConstructorRutinas(alumnoInicial = null) {
     )
   }
 
+  function aplicarRutinaAlDia(nombreOrigen, ejerciciosOrigen = []) {
+    if (nombreOrigen && String(nombreOrigen).trim()) {
+      setNombreRutina(String(nombreOrigen).trim())
+    }
+    const ordenados = [...ejerciciosOrigen].sort((a, b) => Number(a.orden || 0) - Number(b.orden || 0))
+    setEjerciciosDia(
+      ordenados.map((item, idx) => ({
+        id_ejercicio: Number(item.id_ejercicio),
+        series_objetivo: Number(item.series_objetivo || 3),
+        repeticiones_objetivo: String(item.repeticiones_objetivo || '10-12'),
+        notas_profesor: item.notas_profesor || '',
+        orden: idx + 1,
+        ejercicio: item.ejercicio || null,
+      }))
+    )
+    setMensaje({
+      tipo: 'success',
+      texto: `Plantilla cargada en Día ${diaActivo}. Presioná "Guardar Día" para confirmar.`,
+    })
+  }
+
   async function guardarRutina() {
     if (!alumno?.id_persona) return { ok: false, error: 'Debe seleccionar un alumno' }
     setSaving(true)
@@ -156,6 +177,7 @@ export function useConstructorRutinas(alumnoInicial = null) {
     actualizarEjercicio,
     moverEjercicio,
     eliminarEjercicio,
+    aplicarRutinaAlDia,
     guardarRutina,
     recargar: () => alumno?.id_persona && cargarRutinas(alumno.id_persona),
   }

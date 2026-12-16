@@ -9,6 +9,12 @@ import {
 import { validateAlumnoPayload } from '../validators/alumnosValidator'
 import { validateRutinaPayload } from '../validators/rutinasValidator'
 import { validateMedicionPayload } from '../validators/antropometriaValidator'
+import { validatePlantillaPayload } from '../validators/plantillasValidator'
+import {
+  fetchPlantillasSupabase,
+  savePlantillaSupabase,
+  deletePlantillaSupabase,
+} from './supabasePlantillasAdapter'
 import {
   fetchMedicionesSupabase,
   insertMedicionSupabase,
@@ -348,6 +354,30 @@ export const supabaseAdapter = {
       return { ok: success }
     } catch (err) {
       return { ok: false, error: { code: 'SUPABASE_ERROR', message: err.message } }
+    }
+  },
+
+  async getPlantillasRutina() {
+    return fetchPlantillasSupabase(getSupabaseClient())
+  },
+
+  async guardarPlantillaRutina(payload) {
+    const validation = validatePlantillaPayload(payload)
+    if (!validation.ok) return validation
+    try {
+      const data = await savePlantillaSupabase(getSupabaseClient(), payload)
+      return { ok: true, data }
+    } catch (err) {
+      return { ok: false, error: { code: err.code || 'SUPABASE_ERROR', message: err.message } }
+    }
+  },
+
+  async eliminarPlantillaRutina(idPlantilla) {
+    try {
+      const success = await deletePlantillaSupabase(getSupabaseClient(), idPlantilla)
+      return { ok: success }
+    } catch (err) {
+      return { ok: false, error: { code: err.code || 'SUPABASE_ERROR', message: err.message } }
     }
   },
 

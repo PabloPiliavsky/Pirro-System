@@ -10,6 +10,12 @@ import {
 import { validateAlumnoPayload } from '../validators/alumnosValidator'
 import { validateRutinaPayload } from '../validators/rutinasValidator'
 import { validateMedicionPayload } from '../validators/antropometriaValidator'
+import { validatePlantillaPayload } from '../validators/plantillasValidator'
+import {
+  buildPlantillasMock,
+  savePlantillaMock,
+  deletePlantillaMock,
+} from './mockPlantillasAdapter'
 import {
   buildMedicionesByAlumnoMock,
   createMedicionAntropometricaMock,
@@ -273,6 +279,26 @@ export const mockAdapter = {
   async eliminarRutina(idRutina) {
     const db = loadMockDb()
     const success = deleteRutinaMock(db, idRutina)
+    saveMockDb(db)
+    return { ok: success }
+  },
+
+  async getPlantillasRutina() {
+    return buildPlantillasMock(loadMockDb())
+  },
+
+  async guardarPlantillaRutina(payload) {
+    const validation = validatePlantillaPayload(payload)
+    if (!validation.ok) return validation
+    const db = loadMockDb()
+    const data = savePlantillaMock(db, payload)
+    saveMockDb(db)
+    return { ok: true, data }
+  },
+
+  async eliminarPlantillaRutina(idPlantilla) {
+    const db = loadMockDb()
+    const success = deletePlantillaMock(db, idPlantilla)
     saveMockDb(db)
     return { ok: success }
   },

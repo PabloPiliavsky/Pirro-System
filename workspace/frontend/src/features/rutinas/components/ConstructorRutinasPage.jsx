@@ -7,6 +7,8 @@ import { ConstructorAlumnoHeader } from './ConstructorAlumnoHeader'
 import { ConstructorDiasTabs } from './ConstructorDiasTabs'
 import { RutinaEditorPanel } from './RutinaEditorPanel'
 import { CatalogoSelectorModal } from './CatalogoSelectorModal'
+import { PlantillasRutinaModal } from './PlantillasRutinaModal'
+import { GuardarPlantillaModal } from './GuardarPlantillaModal'
 import { ConstructorFeedbackAlert } from './ConstructorFeedbackAlert'
 import { ConstructorEmptyState } from './ConstructorEmptyState'
 import { FichaMedicaModal } from '../../alumnos/components/FichaMedicaModal'
@@ -14,6 +16,8 @@ import { FichaMedicaModal } from '../../alumnos/components/FichaMedicaModal'
 export function ConstructorRutinasPage() {
   const [alumnos, setAlumnos] = useState([])
   const [modalCatalogo, setModalCatalogo] = useState(false)
+  const [modalPlantillas, setModalPlantillas] = useState(false)
+  const [modalGuardarPlantilla, setModalGuardarPlantilla] = useState(false)
   const [alumnoFicha, setAlumnoFicha] = useState(null)
 
   const {
@@ -28,10 +32,12 @@ export function ConstructorRutinasPage() {
     rutinasSemana,
     saving,
     mensaje,
+    setMensaje,
     agregarEjercicio,
     actualizarEjercicio,
     moverEjercicio,
     eliminarEjercicio,
+    aplicarRutinaAlDia,
     guardarRutina,
   } = useConstructorRutinas()
 
@@ -82,6 +88,8 @@ export function ConstructorRutinasPage() {
             ejerciciosDia={ejerciciosDia}
             gimnasio={alumno.gimnasio}
             onAbrirCatalogo={() => setModalCatalogo(true)}
+            onAbrirPlantillas={() => setModalPlantillas(true)}
+            onAbrirGuardarPlantilla={() => setModalGuardarPlantilla(true)}
             onActualizarEjercicio={actualizarEjercicio}
             onMoverEjercicio={moverEjercicio}
             onEliminarEjercicio={eliminarEjercicio}
@@ -101,7 +109,43 @@ export function ConstructorRutinasPage() {
         ejerciciosDia={ejerciciosDia}
       />
 
+      <PlantillasRutinaModal
+        isOpen={modalPlantillas}
+        onClose={() => setModalPlantillas(false)}
+        diaActivo={diaActivo}
+        gimnasio={alumno?.gimnasio}
+        alumnos={alumnos}
+        alumnoActualId={alumno?.id_persona || null}
+        onAplicar={aplicarRutinaAlDia}
+      />
+
+      <GuardarPlantillaModal
+        isOpen={modalGuardarPlantilla}
+        onClose={() => setModalGuardarPlantilla(false)}
+        nombreInicial={nombreRutina}
+        ejerciciosDia={ejerciciosDia}
+        onSaved={(plantilla) =>
+          setMensaje({
+            tipo: 'success',
+            texto: `Plantilla "${plantilla.nombre}" guardada en tu biblioteca.`,
+          })
+        }
+      />
+
       <FichaMedicaModal alumno={alumnoFicha} onClose={() => setAlumnoFicha(null)} />
+
+      {saving && (
+        <div
+          role="status"
+          aria-live="assertive"
+          className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <VStack align="center" className="bg-card border border-border rounded-2xl px-6 py-5 shadow-2xl gap-3">
+            <div className="size-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+            <span className="text-sm font-bold text-foreground">Guardando rutina del Día {diaActivo}...</span>
+          </VStack>
+        </div>
+      )}
     </VStack>
   )
 }
