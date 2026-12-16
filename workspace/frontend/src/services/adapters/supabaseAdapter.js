@@ -383,17 +383,32 @@ export const supabaseAdapter = {
 
   async getDashboardProfesor() {
     const supabase = getSupabaseClient()
-    const [alumnos, registrosRes] = await Promise.all([
+    const PAGE_SIZE = 1000
+
+    async function fetchAllRegistrosHeaders() {
+      const all = []
+      for (let from = 0; ; from += PAGE_SIZE) {
+        const { data, error } = await supabase
+          .from('registros_rutina')
+          .select('id, id_alumno, id_rutina, fecha_realizacion')
+          .order('fecha_realizacion', { ascending: false })
+          .order('id', { ascending: false })
+          .range(from, from + PAGE_SIZE - 1)
+        if (error) throw error
+        const rows = data || []
+        all.push(...rows)
+        if (rows.length < PAGE_SIZE) break
+      }
+      return all
+    }
+
+    const [alumnos, registros] = await Promise.all([
       fetchAlumnosRelacional(supabase),
-      supabase
-        .from('registros_rutina')
-        .select('id, id_alumno, id_rutina, fecha_realizacion')
-        .order('fecha_realizacion', { ascending: false }),
+      fetchAllRegistrosHeaders(),
     ])
-    if (registrosRes.error) throw registrosRes.error
     return {
       alumnos,
-      registros: registrosRes.data || [],
+      registros,
     }
   },
 

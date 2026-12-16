@@ -31,7 +31,8 @@ export function buildProfesorDashboardMetrics({
     const regMs = toUtcDayMs(reg?.fecha_realizacion)
     if (regMs === null) continue
     const diffDays = Math.floor((todayMs - regMs) / MS_PER_DAY)
-    if (diffDays >= 0 && diffDays <= 7) {
+    if (diffDays < 0) continue
+    if (diffDays <= 7) {
       sesionesSemanaCount += 1
     }
 

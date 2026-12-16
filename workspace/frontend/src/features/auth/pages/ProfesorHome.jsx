@@ -13,7 +13,10 @@ import { MedicalAlertsCard } from '@/features/dashboard/components/MedicalAlerts
 
 export function ProfesorHome() {
   const { user } = useAuth()
-  const { kpis, alertasAdherencia, alertasMedicas, loading, error, reload } = useProfesorDashboard()
+  const { kpis, alertasAdherencia, alertasMedicas, hasLoaded, loading, error, reload } =
+    useProfesorDashboard()
+
+  const showMetrics = hasLoaded || !error
 
   return (
     <VStack className="gap-6">
@@ -56,14 +59,18 @@ export function ProfesorHome() {
         </div>
       )}
 
-      <DashboardKpiGrid kpis={kpis} />
+      {showMetrics && (
+        <>
+          <DashboardKpiGrid kpis={kpis} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <AdherenciaAlertsCard alertas={alertasAdherencia} />
-        <MedicalAlertsCard alertas={alertasMedicas} />
-      </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <AdherenciaAlertsCard alertas={alertasAdherencia} />
+            <MedicalAlertsCard alertas={alertasMedicas} />
+          </div>
+        </>
+      )}
 
-      <ProfesorQuickCards alumnosActivosCount={kpis.alumnosActivosCount} />
+      <ProfesorQuickCards alumnosActivosCount={hasLoaded ? kpis.alumnosActivosCount : null} />
     </VStack>
   )
 }

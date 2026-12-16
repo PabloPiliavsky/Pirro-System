@@ -67,11 +67,22 @@ describe.skipIf(!runSupabaseIntegration)(
       expect(secondResponse.idRegistro).toBe(firstResponse.idRegistro)
     })
 
-    test('REQ-DSH-001: getDashboardProfesor() retorna alumnos y registros desde PostgreSQL', async () => {
-      const data = await supabaseAdapter.getDashboardProfesor()
-      expect(Array.isArray(data.alumnos)).toBe(true)
-      expect(Array.isArray(data.registros)).toBe(true)
-      expect(data.alumnos.length).toBeGreaterThan(0)
+    test('REQ-DSH-001: getDashboardProfesor() mantiene paridad estructural con mockAdapter', async () => {
+      const [supaData, mockData] = await Promise.all([
+        supabaseAdapter.getDashboardProfesor(),
+        mockAdapter.getDashboardProfesor(),
+      ])
+      expect(Array.isArray(supaData.alumnos)).toBe(true)
+      expect(Array.isArray(supaData.registros)).toBe(true)
+      expect(supaData.alumnos.length).toBeGreaterThan(0)
+      expect(Object.keys(supaData.alumnos[0]).sort()).toEqual(
+        Object.keys(mockData.alumnos[0]).sort()
+      )
+      if (supaData.registros.length > 0 && mockData.registros.length > 0) {
+        expect(Object.keys(supaData.registros[0]).sort()).toEqual(
+          Object.keys(mockData.registros[0]).sort()
+        )
+      }
     })
   }
 )
