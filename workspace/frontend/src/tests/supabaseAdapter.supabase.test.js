@@ -66,5 +66,12 @@ describe.skipIf(!runSupabaseIntegration)(
       expect(secondResponse.idempotent).toBe(true)
       expect(secondResponse.idRegistro).toBe(firstResponse.idRegistro)
     })
+
+    test('REQ-DSH-001: getDashboardProfesor() retorna alumnos y registros desde PostgreSQL', async () => {
+      const data = await supabaseAdapter.getDashboardProfesor()
+      expect(Array.isArray(data.alumnos)).toBe(true)
+      expect(Array.isArray(data.registros)).toBe(true)
+      expect(data.alumnos.length).toBeGreaterThan(0)
+    })
   }
 )

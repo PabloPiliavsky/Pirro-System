@@ -381,6 +381,22 @@ export const supabaseAdapter = {
     }
   },
 
+  async getDashboardProfesor() {
+    const supabase = getSupabaseClient()
+    const [alumnos, registrosRes] = await Promise.all([
+      fetchAlumnosRelacional(supabase),
+      supabase
+        .from('registros_rutina')
+        .select('id, id_alumno, id_rutina, fecha_realizacion')
+        .order('fecha_realizacion', { ascending: false }),
+    ])
+    if (registrosRes.error) throw registrosRes.error
+    return {
+      alumnos,
+      registros: registrosRes.data || [],
+    }
+  },
+
   async guardarEntrenamientoBatch(payload) {
     const validation = validateTrainingBatchPayload(payload)
     if (!validation.ok) return validation
