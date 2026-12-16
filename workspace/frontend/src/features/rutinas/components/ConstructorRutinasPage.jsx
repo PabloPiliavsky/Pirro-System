@@ -30,6 +30,7 @@ export function ConstructorRutinasPage() {
     setNombreRutina,
     ejerciciosDia,
     rutinasSemana,
+    loading,
     saving,
     mensaje,
     setMensaje,
@@ -94,6 +95,7 @@ export function ConstructorRutinasPage() {
             onMoverEjercicio={moverEjercicio}
             onEliminarEjercicio={eliminarEjercicio}
             onGuardar={guardarRutina}
+            loading={loading}
             saving={saving}
           />
         </VStack>

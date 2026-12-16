@@ -10,8 +10,10 @@ export function RutinaEditorHeader({
   onAbrirGuardarPlantilla,
   canGuardarPlantilla = false,
   onGuardar,
+  loading = false,
   saving,
 }) {
+  const actionsDisabled = saving || loading
   return (
     <div className="flex flex-col gap-3.5 pb-4 border-b border-slate-800">
       <div className="w-full">
@@ -35,7 +37,7 @@ export function RutinaEditorHeader({
         {onAbrirPlantillas && (
           <button
             type="button"
-            disabled={saving}
+            disabled={actionsDisabled}
             onClick={onAbrirPlantillas}
             className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-amber-300 font-bold text-xs transition-all cursor-pointer active:scale-95 border border-slate-700 shadow-sm flex items-center gap-1.5"
           >
@@ -45,7 +47,7 @@ export function RutinaEditorHeader({
         {onAbrirGuardarPlantilla && (
           <button
             type="button"
-            disabled={!canGuardarPlantilla || saving}
+            disabled={!canGuardarPlantilla || actionsDisabled}
             onClick={onAbrirGuardarPlantilla}
             className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 font-bold text-xs transition-all cursor-pointer active:scale-95 border border-slate-700 shadow-sm flex items-center gap-1.5"
           >
@@ -54,7 +56,7 @@ export function RutinaEditorHeader({
         )}
         <button
           type="button"
-          disabled={saving}
+          disabled={actionsDisabled}
           onClick={onAbrirCatalogo}
           className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 font-bold text-xs transition-all cursor-pointer active:scale-95 border border-slate-700 shadow-sm flex items-center gap-1.5"
         >
@@ -62,7 +64,7 @@ export function RutinaEditorHeader({
         </button>
         <button
           type="button"
-          disabled={saving}
+          disabled={actionsDisabled}
           onClick={onGuardar}
           className="px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground font-black text-xs transition-all cursor-pointer active:scale-95 shadow-md shadow-primary/20 flex items-center gap-1.5"
         >

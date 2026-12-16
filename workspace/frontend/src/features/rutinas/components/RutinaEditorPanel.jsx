@@ -17,6 +17,7 @@ export function RutinaEditorPanel({
   onMoverEjercicio,
   onEliminarEjercicio,
   onGuardar,
+  loading = false,
   saving,
 }) {
   return (
@@ -30,6 +31,7 @@ export function RutinaEditorPanel({
         onAbrirGuardarPlantilla={onAbrirGuardarPlantilla}
         canGuardarPlantilla={ejerciciosDia.length > 0}
         onGuardar={onGuardar}
+        loading={loading}
         saving={saving}
       />
 

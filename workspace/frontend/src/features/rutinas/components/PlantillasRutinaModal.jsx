@@ -26,7 +26,26 @@ export function PlantillasRutinaModal({
   const [loadingClone, setLoadingClone] = useState(false)
   const [confirmDeleteTarget, setConfirmDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
   const cloneReqRef = useRef(0)
+  const closeBtnRef = useRef(null)
+
+  useEffect(() => {
+    if (!isOpen) return
+    closeBtnRef.current?.focus()
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (confirmDeleteTarget) {
+          setConfirmDeleteTarget(null)
+          setDeleteError('')
+        } else {
+          onClose()
+        }
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, confirmDeleteTarget, onClose])
 
   useEffect(() => {
     if (!isOpen) return
@@ -48,11 +67,13 @@ export function PlantillasRutinaModal({
   }, [isOpen])
 
   useEffect(() => {
+    cloneReqRef.current += 1
     if (!isOpen || !sourceAlumnoId) {
       setSourceRutinas([])
+      setLoadingClone(false)
       return
     }
-    const reqId = ++cloneReqRef.current
+    const reqId = cloneReqRef.current
     setLoadingClone(true)
     fetchRutinasByAlumno(Number(sourceAlumnoId))
       .then((data) => {
@@ -96,16 +117,19 @@ export function PlantillasRutinaModal({
   const handleConfirmDeletePlantilla = async () => {
     if (!confirmDeleteTarget) return
     setDeleting(true)
+    setDeleteError('')
     try {
       const res = await removePlantillaRutina(confirmDeleteTarget.id)
-      if (res?.ok) {
-        setPlantillas((prev) =>
-          prev.filter((p) => Number(p.id) !== Number(confirmDeleteTarget.id))
-        )
-        setConfirmDeleteTarget(null)
+      if (!res?.ok) {
+        setDeleteError(res?.error?.message || 'No se pudo eliminar la plantilla.')
+        return
       }
-    } catch {
-      // Ignorar fallo silencioso si el modal ya cerró
+      setPlantillas((prev) =>
+        prev.filter((p) => Number(p.id) !== Number(confirmDeleteTarget.id))
+      )
+      setConfirmDeleteTarget(null)
+    } catch (err) {
+      setDeleteError(err?.message || 'Error inesperado al eliminar la plantilla.')
     } finally {
       setDeleting(false)
     }
@@ -127,6 +151,7 @@ export function PlantillasRutinaModal({
             </p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Cerrar plantillas"
@@ -208,12 +233,27 @@ export function PlantillasRutinaModal({
                         {p.descripcion && (
                           <p className="text-xs text-muted-foreground">{p.descripcion}</p>
                         )}
+                        {(p.ejercicios || []).length > 0 && (
+                          <div className="flex flex-wrap gap-1 pt-1">
+                            {p.ejercicios.map((item) => (
+                              <span
+                                key={item.id || `${item.id_ejercicio}-${item.orden}`}
+                                className="text-[10px] px-2 py-0.5 rounded-md bg-background/70 border border-border/60 text-muted-foreground"
+                              >
+                                {item.ejercicio?.nombre || `Ejercicio #${item.id_ejercicio}`} ({item.series_objetivo}×{item.repeticiones_objetivo})
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       <HStack className="gap-2 shrink-0">
                         <button
                           type="button"
-                          onClick={() => setConfirmDeleteTarget(p)}
+                          onClick={() => {
+                            setDeleteError('')
+                            setConfirmDeleteTarget(p)
+                          }}
                           aria-label={`Eliminar plantilla ${p.nombre}`}
                           className="p-2 rounded-lg border border-border text-muted-foreground hover:text-red-400 hover:border-red-500/40 cursor-pointer"
                         >
@@ -309,11 +349,19 @@ export function PlantillasRutinaModal({
                 Esta acción no se puede deshacer.
               </p>
             </VStack>
+            {deleteError && (
+              <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-2 text-xs text-red-400">
+                {deleteError}
+              </div>
+            )}
             <HStack justify="end" className="gap-2">
               <button
                 type="button"
                 disabled={deleting}
-                onClick={() => setConfirmDeleteTarget(null)}
+                onClick={() => {
+                  setDeleteError('')
+                  setConfirmDeleteTarget(null)
+                }}
                 className="px-3.5 py-2 rounded-xl border border-border bg-secondary text-xs font-bold text-foreground disabled:opacity-50 cursor-pointer"
               >
                 Cancelar
