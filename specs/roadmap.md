@@ -94,3 +94,9 @@
       - **PWA (Progressive Web App)**: Configurar `manifest.json` y Service Worker (`vite-plugin-pwa`) para instalar Pirro-System en la pantalla de inicio del celular y soportar uso offline.
       - **CI/CD y Keep-Alive**: Workflows de GitHub Actions para tests/build automáticos en cada PR y cron cada 72h para evitar la pausa de Supabase Free Tier.
     - **Dependencias**: Todas las features funcionales previas (`001` a `012`).
+
+14. **`specs/014-stress-test-datos-y-qa-ui/`**: Sobrecarga de Base de Datos (Seed Masivo) y QA Visual/Rendimiento a Escala
+    - **Propósito**:
+      - Crear un generador/seed opcional de alto volumen (decenas de alumnos activos/inactivos, decenas de ejercicios en todos los grupos musculares, múltiples gimnasios, rutinas completas, historial extenso de entrenamientos y mediciones antropométricas) tanto para Mock como para Supabase local.
+      - Auditar y pulir cómo responde la UI ante gran volumen de datos: filtros, buscadores, dropdowns, scroll, gráficos Recharts, exportación Excel y tiempos de respuesta.
+    - **Dependencias**: `013-hardening-produccion-y-pwa` (o al cierre de las features funcionales).

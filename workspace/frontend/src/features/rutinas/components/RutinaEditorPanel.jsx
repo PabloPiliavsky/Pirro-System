@@ -11,10 +11,13 @@ export function RutinaEditorPanel({
   ejerciciosDia,
   gimnasio,
   onAbrirCatalogo,
+  onAbrirPlantillas,
+  onAbrirGuardarPlantilla,
   onActualizarEjercicio,
   onMoverEjercicio,
   onEliminarEjercicio,
   onGuardar,
+  loading = false,
   saving,
 }) {
   return (
@@ -24,7 +27,11 @@ export function RutinaEditorPanel({
         nombreRutina={nombreRutina}
         setNombreRutina={setNombreRutina}
         onAbrirCatalogo={onAbrirCatalogo}
+        onAbrirPlantillas={onAbrirPlantillas}
+        onAbrirGuardarPlantilla={onAbrirGuardarPlantilla}
+        canGuardarPlantilla={ejerciciosDia.length > 0}
         onGuardar={onGuardar}
+        loading={loading}
         saving={saving}
       />
 

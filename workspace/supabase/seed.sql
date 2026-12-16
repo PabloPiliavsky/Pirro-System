@@ -236,6 +236,23 @@ VALUES
   (5, 3, '2026-10-05', 61.00, 165.00, 'Control actual — estabilidad de core mejorada.')
 ON CONFLICT (id) DO NOTHING;
 
+-- 12. PLANTILLAS DE RUTINAS FAVORITAS (Profesor Leandro Pirro)
+INSERT INTO public.plantillas_rutina (id, id_profesor, nombre, descripcion, es_favorita)
+VALUES
+  (1, 1, 'Torso Fuerza Base', 'Empuje y tracción horizontal con trabajo de core.', true),
+  (2, 1, 'Piernas Hipertrofia', 'Sentadilla libre y trabajo analítico de tren inferior.', true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.plantilla_ejercicios (id, id_plantilla, id_ejercicio, orden, series_objetivo, repeticiones_objetivo, notas_profesor)
+VALUES
+  (1, 1, 1, 1, 4, '8-10', 'Controlar excéntrica en 2 segundos.'),
+  (2, 1, 2, 2, 4, '10-12', 'Pausa breve en contracción dorsal.'),
+  (3, 1, 6, 3, 3, '40 seg', 'Mantener pelvis neutra.'),
+  (4, 2, 3, 1, 4, '6-8', 'Romper paralelo con control.'),
+  (5, 2, 4, 2, 3, '12', 'Sin despegar cadera del asiento.'),
+  (6, 2, 5, 3, 4, '10-12', 'No bloquear rodillas arriba.')
+ON CONFLICT (id) DO NOTHING;
+
 -- Ajustar secuencias de PostgreSQL
 SELECT setval('public.usuarios_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.usuarios));
 SELECT setval('public.personas_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.personas));
@@ -248,3 +265,5 @@ SELECT setval('public.rutina_ejercicios_id_seq', (SELECT COALESCE(MAX(id), 1) FR
 SELECT setval('public.registros_rutina_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.registros_rutina));
 SELECT setval('public.detalle_series_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.detalle_series));
 SELECT setval('public.mediciones_antropometricas_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.mediciones_antropometricas));
+SELECT setval('public.plantillas_rutina_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.plantillas_rutina));
+SELECT setval('public.plantilla_ejercicios_id_seq', (SELECT COALESCE(MAX(id), 1) FROM public.plantilla_ejercicios));

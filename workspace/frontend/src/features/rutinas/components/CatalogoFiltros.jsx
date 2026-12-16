@@ -47,25 +47,27 @@ export function CatalogoFiltros({
           ‹
         </button>
 
-        <HStack
+        <div
           ref={scrollRef}
-          className="gap-1.5 overflow-x-auto pb-1 scrollbar-none scroll-smooth flex-1"
+          className="overflow-x-auto pb-1 scrollbar-none scroll-smooth flex-1"
         >
-          {grupos.map((g) => (
-            <button
-              key={g}
-              type="button"
-              onClick={() => setGrupoSeleccionado(g)}
-              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-95 ${
-                grupoSeleccionado === g
-                  ? 'bg-primary text-primary-foreground shadow-sm'
-                  : 'bg-secondary/60 hover:bg-secondary text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {g}
-            </button>
-          ))}
-        </HStack>
+          <HStack className="gap-1.5 w-max mx-auto">
+            {grupos.map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setGrupoSeleccionado(g)}
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-95 ${
+                  grupoSeleccionado === g
+                    ? 'bg-primary text-primary-foreground shadow-sm'
+                    : 'bg-secondary/60 hover:bg-secondary text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {g}
+              </button>
+            ))}
+          </HStack>
+        </div>
 
         <button
           type="button"
