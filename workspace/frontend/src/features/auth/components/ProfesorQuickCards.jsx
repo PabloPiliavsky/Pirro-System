@@ -4,17 +4,22 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Building2, CalendarDays, Dumbbell, Users } from 'lucide-react'
 import { HStack } from '@/components/ui/HStack'
 
-const QUICK_CARDS = [
-  { title: 'Alumnos', desc: 'Gestionar fichas y altas', icon: Users, to: '/profesor/alumnos', count: '2 activos' },
-  { title: 'Gimnasios', desc: 'Sedes y equipamiento', icon: Building2, to: '/profesor/gimnasios', count: '2 sedes' },
-  { title: 'Ejercicios', desc: 'Catálogo de movimientos', icon: Dumbbell, to: '/profesor/ejercicios', count: '6 disponibles' },
-  { title: 'Rutinas', desc: 'Armador semanal por día', icon: CalendarDays, to: '/profesor/rutinas', count: '4 activas' },
-]
+export function ProfesorQuickCards({ alumnosActivosCount = null } = {}) {
+  const alumnosLabel =
+    typeof alumnosActivosCount === 'number'
+      ? `${alumnosActivosCount} ${alumnosActivosCount === 1 ? 'activo' : 'activos'}`
+      : 'Ver alumnos →'
 
-export function ProfesorQuickCards() {
+  const quickCards = [
+    { title: 'Alumnos', desc: 'Gestionar fichas y altas', icon: Users, to: '/profesor/alumnos', cta: alumnosLabel },
+    { title: 'Gimnasios', desc: 'Sedes y equipamiento', icon: Building2, to: '/profesor/gimnasios', cta: 'Ver sedes →' },
+    { title: 'Ejercicios', desc: 'Catálogo de movimientos', icon: Dumbbell, to: '/profesor/ejercicios', cta: 'Ver catálogo →' },
+    { title: 'Rutinas', desc: 'Armador semanal por día', icon: CalendarDays, to: '/profesor/rutinas', cta: 'Armar rutinas →' },
+  ]
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {QUICK_CARDS.map((card) => {
+      {quickCards.map((card) => {
         const Icon = card.icon
         return (
           <Link key={card.title} to={card.to} className="group">
@@ -29,7 +34,7 @@ export function ProfesorQuickCards() {
                 <CardDescription className="text-xs">{card.desc}</CardDescription>
               </CardHeader>
               <CardContent>
-                <span className="text-xs font-semibold text-primary">{card.count}</span>
+                <span className="text-xs font-semibold text-primary">{card.cta}</span>
               </CardContent>
             </Card>
           </Link>

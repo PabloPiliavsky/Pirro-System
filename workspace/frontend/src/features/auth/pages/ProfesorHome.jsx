@@ -1,15 +1,22 @@
-// Anchored to REQ-AUTH-010
+// Anchored to REQ-AUTH-010, REQ-DSH-001, REQ-DSH-002, REQ-DSH-003, REQ-DSH-004, REQ-DSH-005
 import { Link } from 'react-router-dom'
 import { useAuth } from '@/features/auth/context/AuthContext'
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { FileSpreadsheet, FlaskConical } from 'lucide-react'
+import { FlaskConical, RefreshCw } from 'lucide-react'
 import { HStack } from '@/components/ui/HStack'
 import { VStack } from '@/components/ui/VStack'
 import { ProfesorQuickCards } from '../components/ProfesorQuickCards'
+import { useProfesorDashboard } from '@/features/dashboard/hooks/useProfesorDashboard'
+import { DashboardKpiGrid } from '@/features/dashboard/components/DashboardKpiGrid'
+import { AdherenciaAlertsCard } from '@/features/dashboard/components/AdherenciaAlertsCard'
+import { MedicalAlertsCard } from '@/features/dashboard/components/MedicalAlertsCard'
 
 export function ProfesorHome() {
   const { user } = useAuth()
+  const { kpis, alertasAdherencia, alertasMedicas, hasLoaded, loading, error, reload } =
+    useProfesorDashboard()
+
+  const showMetrics = hasLoaded || !error
 
   return (
     <VStack className="gap-6">
@@ -22,27 +29,48 @@ export function ProfesorHome() {
             Bienvenido, Prof. {user?.nombre} {user?.apellido}. Resumen operativo de Pirro-System.
           </p>
         </div>
-        <Link to="/profesor/laboratorio">
-          <Button variant="outline" size="sm" className="gap-2">
-            <FlaskConical className="size-4 text-primary" />
-            <span>Laboratorio & Diagnóstico</span>
+        <HStack className="gap-2 flex-wrap">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={reload}
+            disabled={loading}
+            className="gap-2 cursor-pointer"
+          >
+            <RefreshCw className={`size-3.5 text-primary ${loading ? 'animate-spin' : ''}`} />
+            <span>Actualizar</span>
           </Button>
-        </Link>
+          <Link to="/profesor/laboratorio">
+            <Button variant="outline" size="sm" className="gap-2 cursor-pointer">
+              <FlaskConical className="size-4 text-primary" />
+              <span>Laboratorio & Diagnóstico</span>
+            </Button>
+          </Link>
+        </HStack>
       </div>
 
-      <ProfesorQuickCards />
+      {error && (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-400 font-semibold"
+        >
+          {error}
+        </div>
+      )}
 
-      <Card className="border-border bg-card/60">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-bold flex items-center gap-2">
-            <FileSpreadsheet className="size-4 text-primary" />
-            <span>Siguientes Módulos de la Hoja de Ruta</span>
-          </CardTitle>
-          <CardDescription className="text-xs">
-            Specs 003 a 007 habilitarán el ABM de Gimnasios, Ficha Médica de Alumnos, Constructor de Rutinas y Reportes Excel.
-          </CardDescription>
-        </CardHeader>
-      </Card>
+      {showMetrics && (
+        <>
+          <DashboardKpiGrid kpis={kpis} />
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <AdherenciaAlertsCard alertas={alertasAdherencia} />
+            <MedicalAlertsCard alertas={alertasMedicas} />
+          </div>
+        </>
+      )}
+
+      <ProfesorQuickCards alumnosActivosCount={hasLoaded ? kpis.alumnosActivosCount : null} />
     </VStack>
   )
 }

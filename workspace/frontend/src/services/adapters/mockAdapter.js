@@ -303,6 +303,18 @@ export const mockAdapter = {
     return { ok: success }
   },
 
+  async getDashboardProfesor() {
+    const db = loadMockDb()
+    const alumnos = buildAlumnosView(db)
+    const registros = (db.registros_rutina || []).map((r) => ({
+      id: r.id,
+      id_alumno: r.id_alumno,
+      id_rutina: r.id_rutina,
+      fecha_realizacion: r.fecha_realizacion,
+    }))
+    return { alumnos, registros }
+  },
+
   async guardarEntrenamientoBatch(payload) {
     const validation = validateTrainingBatchPayload(payload)
     if (!validation.ok) return validation
