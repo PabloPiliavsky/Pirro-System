@@ -42,6 +42,9 @@ describe('ConstructorRutinasPage UI Component', () => {
     render(<ConstructorRutinasPage />)
 
     const select = await screen.findByRole('combobox')
+    await waitFor(() => {
+      expect(screen.getByText(/Martín Gómez/i)).toBeInTheDocument()
+    })
     await userEvent.selectOptions(select, '2')
 
     await waitFor(() => {
