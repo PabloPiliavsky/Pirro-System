@@ -15,7 +15,7 @@ export function AlumnoCard({
   return (
     <VStack
       justify="between"
-      className="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-primary/50 hover:bg-slate-900/90 hover:shadow-xl transition-all duration-200"
+      className="bg-card border border-border rounded-xl p-5 hover:border-primary/50 hover:shadow-xl transition-all duration-200 shadow-sm"
     >
       <div
         onClick={() => onVerFicha(alumno)}
@@ -28,7 +28,7 @@ export function AlumnoCard({
         role="button"
         tabIndex={0}
         aria-label={`Ver ficha médica de ${alumno.nombre_completo}`}
-        className="cursor-pointer select-none group focus:outline-none focus:ring-1 focus:ring-primary p-2 -m-2 rounded-xl transition-all duration-200 hover:bg-slate-800/40"
+        className="cursor-pointer select-none group focus:outline-none focus:ring-1 focus:ring-primary p-2 -m-2 rounded-xl transition-all duration-200 hover:bg-secondary/50"
         title="Hacé clic para seleccionar y ver la ficha física y médica del alumno"
       >
         <AlumnoCardHeader alumno={alumno} />

@@ -13,7 +13,7 @@ export function AlumnoCardContactActions({ alumno, onVerFicha }) {
           e.stopPropagation()
           onVerFicha(alumno)
         }}
-        className="px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer active:scale-95 shadow-xs"
+        className="px-2.5 py-1 text-xs font-semibold rounded-md bg-secondary hover:bg-secondary text-foreground border border-border transition-all cursor-pointer active:scale-95 shadow-xs"
         title="Ver Ficha Médica y Física"
       >
         📋 Ficha

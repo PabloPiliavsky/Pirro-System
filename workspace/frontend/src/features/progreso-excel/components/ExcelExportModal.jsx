@@ -62,39 +62,39 @@ export function ExcelExportModal({ isOpen, onClose, alumno, onConfirmExport, has
       aria-label="Configurar exportación a Excel"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4"
     >
-      <div className="w-full max-w-4xl rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 shadow-2xl max-h-[92vh] flex flex-col">
+      <div className="w-full max-w-4xl rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-2xl max-h-[92vh] flex flex-col">
         <VStack className="gap-3">
-          <HStack justify="between" align="center" className="border-b border-slate-800 pb-2.5">
+          <HStack justify="between" align="center" className="border-b border-border pb-2.5">
             <HStack align="center" className="gap-2.5">
               <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
                 <FileSpreadsheet className="size-5" />
               </div>
               <VStack className="gap-0">
-                <h2 className="text-base font-black text-white">
+                <h2 className="text-base font-black text-foreground">
                   Configurar Hojas y Columnas a Exportar (.xlsx)
                 </h2>
-                <span className="text-xs font-mono text-slate-400">{buildExcelFileName(alumno)}</span>
+                <span className="text-xs font-mono text-muted-foreground">{buildExcelFileName(alumno)}</span>
               </VStack>
             </HStack>
             <button
               type="button"
               onClick={onClose}
               aria-label="Cerrar modal de exportación"
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+              className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground cursor-pointer"
             >
               <X className="size-4" />
             </button>
           </HStack>
 
           <HStack justify="between" align="center" className="flex-wrap gap-2">
-            <div role="tablist" aria-label="Navegación entre hojas de Excel" className="inline-flex flex-wrap rounded-xl border border-slate-800 bg-slate-950 p-1 gap-1">
+            <div role="tablist" aria-label="Navegación entre hojas de Excel" className="inline-flex flex-wrap rounded-xl border border-border bg-background p-1 gap-1">
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'all'}
                 onClick={() => setActiveTab('all')}
                 className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
-                  activeTab === 'all' ? 'bg-primary text-primary-foreground' : 'text-slate-400 hover:text-white'
+                  activeTab === 'all' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Ver Todas Juntas (4)
@@ -107,14 +107,14 @@ export function ExcelExportModal({ isOpen, onClose, alumno, onConfirmExport, has
                   aria-selected={activeTab === s.key}
                   onClick={() => setActiveTab(s.key)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
-                    activeTab === s.key ? 'bg-primary text-primary-foreground' : 'text-slate-400 hover:text-white'
+                    activeTab === s.key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {s.title} {!sheetsSelection[s.key] ? '(Omitida)' : ''}
                 </button>
               ))}
             </div>
-            <Button type="button" variant="outline" size="sm" onClick={handleSelectAll} className="h-8 gap-1.5 text-xs border-slate-700 bg-slate-950 text-slate-200 hover:text-white cursor-pointer">
+            <Button type="button" variant="outline" size="sm" onClick={handleSelectAll} className="h-8 gap-1.5 text-xs border-border bg-background text-foreground hover:text-foreground cursor-pointer">
               <CheckSquare className="size-3.5" />
               Activar todas las hojas y columnas
             </Button>
@@ -135,8 +135,8 @@ export function ExcelExportModal({ isOpen, onClose, alumno, onConfirmExport, has
             ))}
           </div>
 
-          <HStack justify="between" align="center" className="flex-wrap gap-2 pt-2.5 border-t border-slate-800 text-xs">
-            <label className="flex items-center gap-2 font-semibold text-slate-200 cursor-pointer">
+          <HStack justify="between" align="center" className="flex-wrap gap-2 pt-2.5 border-t border-border text-xs">
+            <label className="flex items-center gap-2 font-semibold text-foreground cursor-pointer">
               <input
                 type="checkbox"
                 checked={exportOnlyFiltered}

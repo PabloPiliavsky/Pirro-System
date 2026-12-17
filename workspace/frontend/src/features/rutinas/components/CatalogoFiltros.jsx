@@ -23,7 +23,7 @@ export function CatalogoFiltros({
       <div>
         <label
           htmlFor="buscar-catalogo-input"
-          className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
+          className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5"
         >
           Filtrar ejercicios del catálogo
         </label>
@@ -33,7 +33,7 @@ export function CatalogoFiltros({
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
           placeholder="Escribí nombre de ejercicio o indicación..."
-          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-primary focus:outline-none"
+          className="w-full bg-background border border-border rounded-xl px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:outline-none"
         />
       </div>
 

@@ -13,14 +13,14 @@ export function AlumnoCardHeader({ alumno }) {
       </div>
       <VStack className="min-w-0 flex-1">
         <HStack justify="between" align="center">
-          <h3 className="text-base font-bold text-white truncate tracking-wide group-hover:text-primary transition-colors duration-200">
+          <h3 className="text-base font-bold text-foreground truncate tracking-wide group-hover:text-primary transition-colors duration-200">
             {alumno.nombre_completo}
           </h3>
           <span className="opacity-0 group-hover:opacity-100 text-[11px] font-semibold text-primary transition-opacity duration-200 shrink-0">
             Ficha ↗
           </span>
         </HStack>
-        <span className="text-xs text-slate-400 truncate font-mono">
+        <span className="text-xs text-muted-foreground truncate font-mono">
           @{alumno.nombre_usuario}
         </span>
       </VStack>

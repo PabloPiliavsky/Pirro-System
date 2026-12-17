@@ -33,7 +33,7 @@ export function EquipamientoSelector({
   return (
     <VStack>
       <HStack justify="between" className="mb-2">
-        <label className="block text-xs font-semibold text-slate-300 uppercase">
+        <label className="block text-xs font-semibold text-foreground/85 uppercase">
           Equipamiento Disponible
         </label>
         <button

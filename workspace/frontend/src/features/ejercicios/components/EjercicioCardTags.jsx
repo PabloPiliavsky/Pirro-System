@@ -10,12 +10,12 @@ export function EjercicioCardTags({ ejercicio }) {
         {ejercicio.grupo_muscular}
       </span>
       {ejercicio.requiere_equipamiento ? (
-        <span className="px-2.5 py-1 bg-slate-800 text-slate-300 border border-slate-700 text-xs rounded-lg flex items-center gap-1">
+        <span className="px-2.5 py-1 bg-secondary text-foreground/85 border border-border text-xs rounded-lg flex items-center gap-1">
           <span>⚙️</span>
           <span>{eqName || `Máquina #${ejercicio.id_equipamiento_requerido}`}</span>
         </span>
       ) : (
-        <span className="px-2.5 py-1 bg-slate-800/50 text-slate-400 border border-slate-800 text-xs rounded-lg">
+        <span className="px-2.5 py-1 bg-secondary/50 text-muted-foreground border border-border text-xs rounded-lg">
           Peso corporal / Libre
         </span>
       )}

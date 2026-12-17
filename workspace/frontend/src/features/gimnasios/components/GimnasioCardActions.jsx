@@ -16,10 +16,10 @@ export function GimnasioCardActions({ gimnasio, onEdit, onDelete, onReactivate }
       }
 
   return (
-    <HStack justify="end" className="gap-2 pt-3 border-t border-slate-800/80 mt-2">
+    <HStack justify="end" className="gap-2 pt-3 border-t border-border/80 mt-2">
       <button
         onClick={() => onEdit(gimnasio)}
-        className="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition cursor-pointer"
+        className="px-3 py-1.5 text-xs font-medium text-foreground/85 hover:text-foreground bg-secondary hover:bg-secondary rounded-lg transition cursor-pointer"
       >
         Editar
       </button>

@@ -17,7 +17,7 @@ export function GimnasioFormModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <VStack className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl max-h-[90vh]">
+      <VStack className="bg-card border border-border rounded-2xl w-full max-w-lg p-6 shadow-2xl max-h-[90vh]">
         <GimnasioModalHeader isEditing={Boolean(gimnasio)} onClose={onClose} />
 
         {form.errorMsg && (

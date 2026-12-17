@@ -33,7 +33,7 @@ export function AntropometriaForm({ defaultAlturaCm = '', defaultPesoKg = '', sa
   return (
     <form
       onSubmit={handleFormSubmit}
-      className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 space-y-3"
+      className="rounded-xl border border-border bg-background/80 p-3.5 space-y-3"
     >
       <div className="text-xs font-bold uppercase tracking-wider text-primary">
         Registrar Nueva Medición
@@ -48,7 +48,7 @@ export function AntropometriaForm({ defaultAlturaCm = '', defaultPesoKg = '', sa
           />
         </div>
         <div className="sm:col-span-2 flex flex-col gap-1">
-          <label htmlFor="antropometria-peso" className="text-xs font-semibold text-slate-400">
+          <label htmlFor="antropometria-peso" className="text-xs font-semibold text-muted-foreground">
             Peso (kg)
           </label>
           <input
@@ -60,11 +60,11 @@ export function AntropometriaForm({ defaultAlturaCm = '', defaultPesoKg = '', sa
             value={pesoKg}
             onChange={(e) => setPesoKg(e.target.value)}
             placeholder="79.5"
-            className="min-h-10 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-mono font-bold text-white text-center focus:outline-none focus:border-primary"
+            className="min-h-10 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-mono font-bold text-foreground text-center focus:outline-none focus:border-primary"
           />
         </div>
         <div className="sm:col-span-2 flex flex-col gap-1">
-          <label htmlFor="antropometria-altura" className="text-xs font-semibold text-slate-400">
+          <label htmlFor="antropometria-altura" className="text-xs font-semibold text-muted-foreground">
             Altura (cm)
           </label>
           <input
@@ -76,11 +76,11 @@ export function AntropometriaForm({ defaultAlturaCm = '', defaultPesoKg = '', sa
             value={alturaCm}
             onChange={(e) => setAlturaCm(e.target.value)}
             placeholder="178"
-            className="min-h-10 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-mono font-bold text-white text-center focus:outline-none focus:border-primary"
+            className="min-h-10 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-mono font-bold text-foreground text-center focus:outline-none focus:border-primary"
           />
         </div>
         <div className="sm:col-span-4 flex flex-col gap-1">
-          <label htmlFor="antropometria-notas" className="text-xs font-semibold text-slate-400">
+          <label htmlFor="antropometria-notas" className="text-xs font-semibold text-muted-foreground">
             Notas (opcional)
           </label>
           <input
@@ -89,7 +89,7 @@ export function AntropometriaForm({ defaultAlturaCm = '', defaultPesoKg = '', sa
             value={notas}
             onChange={(e) => setNotas(e.target.value)}
             placeholder="Ej: Control mensual en ayunas"
-            className="min-h-10 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-primary"
+            className="min-h-10 rounded-xl border border-border bg-card px-3 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
           />
         </div>
       </div>

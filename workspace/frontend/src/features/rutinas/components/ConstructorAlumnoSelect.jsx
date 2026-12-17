@@ -52,13 +52,13 @@ export function ConstructorAlumnoSelect({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between bg-slate-950 border border-slate-800 hover:border-primary/60 hover:bg-slate-900 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-all text-left shadow-sm cursor-pointer"
+        className="w-full flex items-center justify-between bg-background border border-border hover:border-primary/60 hover:bg-card rounded-xl px-4 py-2.5 text-sm font-semibold text-foreground transition-all text-left shadow-sm cursor-pointer"
       >
         <span className="truncate">
           {alumnoSeleccionado ? alumnoSeleccionado.nombre_completo : '-- Seleccionar Alumno --'}
         </span>
         <ChevronDown
-          className={`size-4 text-slate-400 shrink-0 ml-2 transition-transform duration-200 ${
+          className={`size-4 text-muted-foreground shrink-0 ml-2 transition-transform duration-200 ${
             isOpen ? 'rotate-180 text-primary' : ''
           }`}
         />

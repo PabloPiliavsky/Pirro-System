@@ -12,11 +12,11 @@ export function ExcelSheetRowCard({
     <div
       className={`rounded-xl border px-3.5 py-2.5 transition-all ${
         isSheetEnabled
-          ? 'border-slate-800 bg-slate-950/90'
-          : 'border-slate-800/50 bg-slate-950/40 opacity-60'
+          ? 'border-border bg-background/90'
+          : 'border-border/50 bg-background/40 opacity-60'
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-800/80">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-border/80">
         <label className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary cursor-pointer">
           <input
             type="checkbox"
@@ -28,7 +28,7 @@ export function ExcelSheetRowCard({
           <span>{title}</span>
         </label>
 
-        <span className="text-[11px] font-semibold text-slate-400">
+        <span className="text-[11px] font-semibold text-muted-foreground">
           {isSheetEnabled
             ? `${selectedKeys.length} de ${columns.length} columnas seleccionadas`
             : 'Hoja excluida del archivo Excel'}
@@ -44,8 +44,8 @@ export function ExcelSheetRowCard({
                 key={col.key}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium cursor-pointer transition select-none ${
                   checked
-                    ? 'border-primary/40 bg-primary/15 text-white'
-                    : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:text-slate-200'
+                    ? 'border-primary/40 bg-primary/15 text-foreground'
+                    : 'border-border bg-card/60 text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <input

@@ -1,11 +1,14 @@
 // Anchored to REQ-ALU-001, REQ-ALU-006, REQ-ALU-007
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAlumnos } from '../hooks/useAlumnos'
 import { AlumnosPageHeader } from './AlumnosPageHeader'
 import { AlumnosFilterBar } from './AlumnosFilterBar'
 import { AlumnosPageGrid } from './AlumnosPageGrid'
 import { AlumnosModals } from './AlumnosModals'
+import { PaginationBar } from '@/components/shared/PaginationBar'
 import { VStack } from '@/components/ui/VStack'
+
+const ALUMNOS_PAGE_SIZE = 10
 
 export function AlumnosPage() {
   const {
@@ -31,6 +34,20 @@ export function AlumnosPage() {
   const [viewingFichaAlumnoId, setViewingFichaAlumnoId] = useState(null)
   const [bajaTargetAlumno, setBajaTargetAlumno] = useState(null)
   const [bajaSubmitting, setBajaSubmitting] = useState(false)
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(ALUMNOS_PAGE_SIZE)
+
+  useEffect(() => {
+    setPage(1)
+  }, [searchTerm, selectedGimnasioId, statusFilter, pageSize])
+
+  const isShowAll = pageSize === 'all'
+  const numericPageSize = isShowAll ? filteredAlumnos.length || 1 : Number(pageSize)
+  const totalPages = isShowAll ? 1 : Math.max(1, Math.ceil(filteredAlumnos.length / numericPageSize))
+  const safePage = Math.min(page, totalPages)
+  const paginatedAlumnos = isShowAll
+    ? filteredAlumnos
+    : filteredAlumnos.slice((safePage - 1) * numericPageSize, safePage * numericPageSize)
 
   const viewingFichaAlumno = viewingFichaAlumnoId
     ? alumnos.find((al) => al.id_persona === viewingFichaAlumnoId) || null
@@ -63,11 +80,20 @@ export function AlumnosPage() {
       <AlumnosPageGrid
         loading={loading}
         error={error}
-        alumnos={filteredAlumnos}
+        alumnos={paginatedAlumnos}
         onVerFicha={(al) => setViewingFichaAlumnoId(al.id_persona)}
         onEdit={(al) => setEditingAlumno(al)}
         onSolicitarBaja={(al) => setBajaTargetAlumno(al)}
         onReactivar={(id) => handleToggleEstado(id, true)}
+      />
+
+      <PaginationBar
+        currentPage={safePage}
+        totalItems={filteredAlumnos.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+        itemLabel="alumnos"
       />
 
       <AlumnosModals
