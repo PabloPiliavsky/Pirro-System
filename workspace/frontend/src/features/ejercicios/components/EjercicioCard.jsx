@@ -8,8 +8,8 @@ import { HStack } from '@/components/ui/HStack'
 import { VStack } from '@/components/ui/VStack'
 
 const ESTADO_CONFIG = {
-  activo: { label: 'Activo', style: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
-  inactivo: { label: 'Inactivo', style: 'bg-red-500/10 text-red-400 border-red-500/20' },
+  activo: { label: 'Activo', style: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' },
+  inactivo: { label: 'Inactivo', style: 'bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30' },
 }
 
 export function EjercicioCard({ ejercicio, onEdit, onDelete }) {
@@ -19,7 +19,7 @@ export function EjercicioCard({ ejercicio, onEdit, onDelete }) {
   return (
     <VStack
       justify="between"
-      className="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-slate-700 transition"
+      className="bg-card border border-border rounded-xl p-5 hover:border-primary/40 transition shadow-sm"
     >
       <div>
         {ejercicio.url_imagen && (
@@ -27,7 +27,7 @@ export function EjercicioCard({ ejercicio, onEdit, onDelete }) {
             type="button"
             onClick={() => setLightboxOpen(true)}
             aria-label={`Ampliar imagen de ${ejercicio.nombre}`}
-            className="group relative block w-full h-36 mb-3 rounded-lg overflow-hidden border border-slate-800 bg-slate-950 cursor-pointer"
+            className="group relative block w-full h-36 mb-3 rounded-lg overflow-hidden border border-border bg-background cursor-pointer"
           >
             <img
               src={ejercicio.url_imagen}
@@ -35,7 +35,7 @@ export function EjercicioCard({ ejercicio, onEdit, onDelete }) {
               loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
-            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-slate-950/80 px-2 py-0.5 text-[10px] font-semibold text-white border border-slate-700">
+            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-background/80 px-2 py-0.5 text-[10px] font-semibold text-foreground border border-border">
               <ZoomIn className="size-3 text-primary" />
               Ampliar
             </span>
@@ -43,7 +43,7 @@ export function EjercicioCard({ ejercicio, onEdit, onDelete }) {
         )}
 
         <HStack justify="between" align="start" className="gap-3 mb-2">
-          <h3 className="text-lg font-bold text-white tracking-wide">{ejercicio.nombre}</h3>
+          <h3 className="text-lg font-bold text-foreground tracking-wide">{ejercicio.nombre}</h3>
           <span className={`px-2 py-0.5 text-xs font-semibold rounded-full border ${estadoBadge.style}`}>
             {estadoBadge.label}
           </span>
@@ -52,7 +52,7 @@ export function EjercicioCard({ ejercicio, onEdit, onDelete }) {
         <EjercicioCardTags ejercicio={ejercicio} />
 
         {ejercicio.indicaciones && (
-          <p className="text-xs text-slate-400 mb-3 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-muted-foreground mb-3 line-clamp-2 leading-relaxed">
             {ejercicio.indicaciones}
           </p>
         )}

@@ -15,11 +15,11 @@ export function RutinaEditorHeader({
 }) {
   const actionsDisabled = saving || loading
   return (
-    <div className="flex flex-col gap-3.5 pb-4 border-b border-slate-800">
+    <div className="flex flex-col gap-3.5 pb-4 border-b border-border">
       <div className="w-full">
         <label
           htmlFor="input-nombre-rutina"
-          className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
+          className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5"
         >
           Nombre / Enfoque del Día {diaActivo}
         </label>
@@ -29,7 +29,7 @@ export function RutinaEditorHeader({
           value={nombreRutina}
           onChange={(e) => setNombreRutina(e.target.value)}
           placeholder={`Ej. Torso - Fuerza (Día ${diaActivo})`}
-          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-base font-bold text-white placeholder-slate-500 focus:border-primary focus:outline-none"
+          className="w-full bg-background border border-border rounded-xl px-4 py-2.5 text-base font-bold text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
         />
       </div>
 
@@ -39,7 +39,7 @@ export function RutinaEditorHeader({
             type="button"
             disabled={actionsDisabled}
             onClick={onAbrirPlantillas}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-amber-300 font-bold text-xs transition-all cursor-pointer active:scale-95 border border-slate-700 shadow-sm flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-secondary hover:bg-secondary disabled:opacity-40 text-amber-300 font-bold text-xs transition-all cursor-pointer active:scale-95 border border-border shadow-sm flex items-center gap-1.5"
           >
             <span>⭐</span> Plantillas
           </button>
@@ -49,7 +49,7 @@ export function RutinaEditorHeader({
             type="button"
             disabled={!canGuardarPlantilla || actionsDisabled}
             onClick={onAbrirGuardarPlantilla}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 font-bold text-xs transition-all cursor-pointer active:scale-95 border border-slate-700 shadow-sm flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-secondary hover:bg-secondary disabled:opacity-40 text-foreground font-bold text-xs transition-all cursor-pointer active:scale-95 border border-border shadow-sm flex items-center gap-1.5"
           >
             <span>📌</span> Guardar Plantilla
           </button>
@@ -58,7 +58,7 @@ export function RutinaEditorHeader({
           type="button"
           disabled={actionsDisabled}
           onClick={onAbrirCatalogo}
-          className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 font-bold text-xs transition-all cursor-pointer active:scale-95 border border-slate-700 shadow-sm flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl bg-secondary hover:bg-secondary disabled:opacity-40 text-foreground font-bold text-xs transition-all cursor-pointer active:scale-95 border border-border shadow-sm flex items-center gap-1.5"
         >
           <span>➕</span> Agregar Ejercicio
         </button>

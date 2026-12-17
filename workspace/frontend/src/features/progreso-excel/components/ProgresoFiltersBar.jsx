@@ -40,13 +40,13 @@ export function ProgresoFiltersBar({
   }
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
+    <div className="bg-card border border-border rounded-xl p-4 shadow-sm">
       <form onSubmit={handleFormSubmit}>
         <VStack className="gap-3.5">
           <HStack justify="between" align="center" className="flex-wrap gap-2">
             <HStack align="center" className="gap-2">
               <Filter className="size-4 text-primary" />
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Filtros de Evolución y Modo de Vista
               </span>
             </HStack>
@@ -73,7 +73,7 @@ export function ProgresoFiltersBar({
             </div>
 
             <div className="lg:col-span-3 flex flex-col gap-1">
-              <label htmlFor="filtro-rutina" className="text-xs font-semibold text-slate-400">
+              <label htmlFor="filtro-rutina" className="text-xs font-semibold text-muted-foreground">
                 Rutina
               </label>
               <FilterCustomSelect
@@ -85,8 +85,8 @@ export function ProgresoFiltersBar({
               />
             </div>
 
-            <div className="lg:col-span-3 flex flex-col gap-1">
-              <label htmlFor="filtro-ejercicio" className="text-xs font-semibold text-slate-400">
+            <div className="lg:col-span-2 flex flex-col gap-1 min-w-0">
+              <label htmlFor="filtro-ejercicio" className="text-xs font-semibold text-muted-foreground">
                 Ejercicio
               </label>
               <FilterCustomSelect
@@ -98,17 +98,17 @@ export function ProgresoFiltersBar({
               />
             </div>
 
-            <div className="lg:col-span-2 flex items-center gap-2">
+            <div className="lg:col-span-3 flex items-center gap-2 min-w-0">
               <Button
                 type="submit"
-                className={`min-h-10 flex-1 gap-1.5 text-xs font-bold rounded-xl cursor-pointer ${
+                className={`min-h-10 flex-1 min-w-0 gap-1.5 text-xs font-bold rounded-xl cursor-pointer ${
                   hasPendingChanges
                     ? 'bg-primary text-primary-foreground shadow-md ring-2 ring-primary/40'
                     : 'bg-primary/90 text-primary-foreground'
                 }`}
               >
-                <CheckCircle2 className="size-3.5" />
-                Aplicar Filtros
+                <CheckCircle2 className="size-3.5 shrink-0" />
+                <span className="truncate">Aplicar Filtros</span>
               </Button>
               <Button
                 type="button"
@@ -116,7 +116,7 @@ export function ProgresoFiltersBar({
                 onClick={onResetFilters}
                 title="Limpiar filtros"
                 aria-label="Limpiar filtros"
-                className="min-h-10 px-2.5 rounded-xl border-slate-800 bg-slate-950 text-slate-300 hover:text-white cursor-pointer"
+                className="min-h-10 px-2.5 shrink-0 rounded-xl border-border bg-background text-muted-foreground hover:text-foreground cursor-pointer"
               >
                 <RotateCcw className="size-3.5" />
               </Button>

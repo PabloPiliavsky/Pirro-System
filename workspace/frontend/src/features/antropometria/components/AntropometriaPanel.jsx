@@ -26,7 +26,7 @@ export function AntropometriaPanel({
   } = useAntropometria(idPersona, onChanged)
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 shadow-lg">
+    <div className="rounded-xl border border-border bg-card p-4 shadow-lg">
       <VStack className="gap-3.5">
         <HStack justify="between" align="center" className="flex-wrap gap-2">
           <HStack align="center" className="gap-2">
@@ -34,16 +34,16 @@ export function AntropometriaPanel({
               <Scale className="size-4" />
             </div>
             <VStack className="gap-0">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Evolución Corporal
               </span>
-              <h3 className="text-sm font-black text-white">
+              <h3 className="text-sm font-black text-foreground">
                 {showImc ? 'Historial Antropométrico (Peso e IMC)' : 'Historial de Peso Corporal'}
               </h3>
             </VStack>
           </HStack>
 
-          <span className="text-xs font-semibold text-slate-400">
+          <span className="text-xs font-semibold text-muted-foreground">
             {medicionesDesc.length}{' '}
             {medicionesDesc.length === 1 ? 'medición' : 'mediciones'}
           </span>
@@ -56,7 +56,7 @@ export function AntropometriaPanel({
         )}
 
         {loading ? (
-          <div className="py-6 text-center text-xs text-slate-400">Cargando mediciones...</div>
+          <div className="py-6 text-center text-xs text-muted-foreground">Cargando mediciones...</div>
         ) : (
           <VStack className="gap-3.5">
             <AntropometriaChart dataAsc={medicionesAsc} showImc={showImc} />

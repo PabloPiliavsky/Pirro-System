@@ -10,10 +10,10 @@ const STATUS_TABS = [
 export function AlumnosStatusTabs({ statusFilter, onStatusChange }) {
   return (
     <div>
-      <span className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+      <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
         Estado
       </span>
-      <HStack align="center" className="bg-slate-950 p-1 rounded-xl border border-slate-800 h-[41px]">
+      <HStack align="center" className="bg-background p-1 rounded-xl border border-border h-[41px]">
         {STATUS_TABS.map((tab) => (
           <button
             key={tab.id}
@@ -21,8 +21,8 @@ export function AlumnosStatusTabs({ statusFilter, onStatusChange }) {
             onClick={() => onStatusChange(tab.id)}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer active:scale-95 ${
               statusFilter === tab.id
-                ? 'bg-primary text-white shadow-sm'
-                : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60'
             }`}
           >
             {tab.label}
