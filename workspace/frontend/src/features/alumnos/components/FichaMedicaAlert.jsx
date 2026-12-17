@@ -6,7 +6,7 @@ export function FichaMedicaAlert({ saludEnfermedades }) {
 
   if (tienePatologias) {
     return (
-      <VStack className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300">
+      <VStack className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300">
         <div className="flex items-center gap-2 font-semibold text-sm">
           <span>⚠️</span>
           <span>Antecedentes Médicos / Patologías Declaradas</span>
@@ -19,7 +19,7 @@ export function FichaMedicaAlert({ saludEnfermedades }) {
   }
 
   return (
-    <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center gap-2 text-sm font-medium">
+    <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 flex items-center gap-2 text-sm font-medium">
       <span>✅</span>
       <span>Sin antecedentes clínicos ni patologías declaradas.</span>
     </div>

@@ -17,7 +17,7 @@ export function AlumnoPerfilBiometria({ perfil }) {
       <AlumnoPerfilMetricsGrid perfil={perfil} tieneImc={tieneImc} imcInfo={imcInfo} />
 
       {perfil?.salud_enfermedades && (
-        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs leading-relaxed">
+        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs leading-relaxed">
           <span className="font-bold block mb-1">⚠️ Observaciones Médicas Registradas:</span>
           {perfil.salud_enfermedades}
         </div>

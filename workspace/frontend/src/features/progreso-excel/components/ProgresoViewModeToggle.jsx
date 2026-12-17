@@ -7,7 +7,7 @@ export function ProgresoViewModeToggle({ viewMode, onChangeViewMode }) {
     <HStack
       role="group"
       aria-label="Selector de modo de visualización"
-      className="inline-flex rounded-xl border border-slate-800 bg-slate-950 p-1"
+      className="inline-flex rounded-xl border border-border bg-background p-1"
     >
       <button
         type="button"
@@ -15,7 +15,7 @@ export function ProgresoViewModeToggle({ viewMode, onChangeViewMode }) {
         className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
           viewMode === 'sesiones'
             ? 'bg-primary text-primary-foreground shadow-sm'
-            : 'text-slate-400 hover:text-white'
+            : 'text-muted-foreground hover:text-foreground'
         }`}
       >
         <LayoutList className="size-3.5" />
@@ -27,7 +27,7 @@ export function ProgresoViewModeToggle({ viewMode, onChangeViewMode }) {
         className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
           viewMode === 'tabla'
             ? 'bg-primary text-primary-foreground shadow-sm'
-            : 'text-slate-400 hover:text-white'
+            : 'text-muted-foreground hover:text-foreground'
         }`}
       >
         <Table2 className="size-3.5" />

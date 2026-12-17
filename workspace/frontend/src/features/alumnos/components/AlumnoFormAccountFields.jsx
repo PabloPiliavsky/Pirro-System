@@ -11,7 +11,7 @@ export function AlumnoFormAccountFields({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-xs font-medium text-foreground mb-1">
-            Nombre de Usuario (DNI / Alias) {!isEditing && <span className="text-red-400">*</span>}
+            Nombre de Usuario (DNI / Alias) {!isEditing && <span className="text-red-700 dark:text-red-400">*</span>}
           </label>
           <input
             type="text"
@@ -25,7 +25,7 @@ export function AlumnoFormAccountFields({
         </div>
         <div>
           <label className="block text-xs font-medium text-foreground mb-1">
-            Correo Electrónico {!isEditing && <span className="text-red-400">*</span>}
+            Correo Electrónico {!isEditing && <span className="text-red-700 dark:text-red-400">*</span>}
           </label>
           <input
             type="email"

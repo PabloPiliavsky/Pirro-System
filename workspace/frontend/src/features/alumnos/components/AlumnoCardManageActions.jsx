@@ -5,12 +5,12 @@ const ESTADO_CONFIG = {
   activo: {
     label: 'Baja',
     title: 'Dar de baja',
-    style: 'text-red-400 hover:bg-red-500/15 border border-red-500/20',
+    style: 'text-red-700 dark:text-red-400 hover:bg-red-500/15 border border-red-500/20',
   },
   inactivo: {
     label: 'Activar',
     title: 'Reactivar',
-    style: 'text-emerald-400 hover:bg-emerald-500/15 border border-emerald-500/20',
+    style: 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15 border border-emerald-500/20',
   },
 }
 

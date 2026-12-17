@@ -14,13 +14,13 @@ export function ProgresoAlumnoSelector({
   alumnoActual,
 }) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+    <div className="bg-card border border-border rounded-xl p-5 shadow-lg">
       <VStack className="gap-3.5">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
           <div className="lg:col-span-6 w-full">
             <label
               htmlFor="select-alumno-progreso"
-              className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
+              className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5"
             >
               Alumno a Consultar
             </label>
@@ -32,7 +32,7 @@ export function ProgresoAlumnoSelector({
           </div>
 
           <div className="lg:col-span-6 flex items-center justify-center lg:pt-5">
-            <label className="inline-flex items-center justify-center gap-2.5 cursor-pointer rounded-xl border border-slate-800 bg-slate-950/90 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-primary/60 transition shadow-sm">
+            <label className="inline-flex items-center justify-center gap-2.5 cursor-pointer rounded-xl border border-border bg-background/90 px-4 py-2.5 text-xs font-semibold text-foreground hover:border-primary/60 transition shadow-sm">
               <input
                 type="checkbox"
                 checked={includeInactivos}
@@ -45,13 +45,13 @@ export function ProgresoAlumnoSelector({
         </div>
 
         {alumnoActual && (
-          <HStack align="center" className="flex-wrap gap-2.5 pt-3 border-t border-slate-800/80 text-xs">
+          <HStack align="center" className="flex-wrap gap-2.5 pt-3 border-t border-border/80 text-xs">
             <Badge variant={alumnoActual.estado ? 'default' : 'secondary'} className="gap-1">
               <UserCheck className="size-3" />
               {alumnoActual.estado ? 'Alumno Activo' : 'Alumno Inactivo'}
             </Badge>
             {alumnoActual.gimnasio && (
-              <Badge variant="outline" className="gap-1 border-slate-700 bg-slate-800/70 text-slate-200">
+              <Badge variant="outline" className="gap-1 border-border bg-secondary/70 text-foreground">
                 <Building2 className="size-3 text-primary" />
                 {alumnoActual.gimnasio.nombre}
               </Badge>
@@ -60,9 +60,9 @@ export function ProgresoAlumnoSelector({
               <Calendar className="size-3 text-primary" />
               {alumnoActual.cantidad_dias_rutina} días/sem
             </Badge>
-            <span className="text-slate-400">
-              Altura: <strong className="text-slate-200">{alumnoActual.altura_cm} cm</strong> · Peso:{' '}
-              <strong className="text-slate-200">{alumnoActual.peso_kg} kg</strong>
+            <span className="text-muted-foreground">
+              Altura: <strong className="text-foreground">{alumnoActual.altura_cm} cm</strong> · Peso:{' '}
+              <strong className="text-foreground">{alumnoActual.peso_kg} kg</strong>
             </span>
           </HStack>
         )}

@@ -4,7 +4,7 @@ import { GimnasioCard } from './GimnasioCard'
 export function GimnasiosGrid({ gimnasios, loading, onEdit, onDelete, onReactivate }) {
   if (loading) {
     return (
-      <div className="text-center py-12 text-slate-400 text-sm">
+      <div className="text-center py-12 text-muted-foreground text-sm">
         Cargando sedes y equipamiento...
       </div>
     )
@@ -22,7 +22,7 @@ export function GimnasiosGrid({ gimnasios, loading, onEdit, onDelete, onReactiva
         />
       ))}
       {gimnasios.length === 0 && (
-        <div className="col-span-full text-center py-12 text-slate-500 text-sm">
+        <div className="col-span-full text-center py-12 text-muted-foreground text-sm">
           No hay gimnasios para el filtro seleccionado.
         </div>
       )}

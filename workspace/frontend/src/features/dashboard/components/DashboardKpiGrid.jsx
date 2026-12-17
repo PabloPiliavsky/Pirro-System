@@ -18,21 +18,21 @@ export function DashboardKpiGrid({ kpis }) {
       value: kpis.sesionesSemanaCount,
       sub: 'entrenamientos registrados',
       icon: Activity,
-      tone: 'text-emerald-400 bg-emerald-500/15',
+      tone: 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/15',
     },
     {
       label: 'Alertas Adherencia',
       value: kpis.alertasAdherenciaCount,
       sub: '> 7 días sin entrenar',
       icon: AlertTriangle,
-      tone: kpis.alertasAdherenciaCount > 0 ? 'text-amber-400 bg-amber-500/15' : 'text-emerald-400 bg-emerald-500/15',
+      tone: kpis.alertasAdherenciaCount > 0 ? 'text-amber-700 dark:text-amber-400 bg-amber-500/15' : 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/15',
     },
     {
       label: 'Alertas Médicas',
       value: kpis.alertasMedicasCount,
       sub: 'con observaciones activas',
       icon: HeartPulse,
-      tone: kpis.alertasMedicasCount > 0 ? 'text-rose-400 bg-rose-500/15' : 'text-muted-foreground bg-secondary',
+      tone: kpis.alertasMedicasCount > 0 ? 'text-rose-700 dark:text-rose-400 bg-rose-500/15' : 'text-muted-foreground bg-secondary',
     },
   ]
 

@@ -4,7 +4,7 @@ import { EjercicioCard } from './EjercicioCard'
 export function EjerciciosGrid({ ejercicios, loading, onEdit, onDelete }) {
   if (loading) {
     return (
-      <div className="text-center py-12 text-slate-400 text-sm">
+      <div className="text-center py-12 text-muted-foreground text-sm">
         Cargando catálogo de ejercicios...
       </div>
     )
@@ -21,7 +21,7 @@ export function EjerciciosGrid({ ejercicios, loading, onEdit, onDelete }) {
         />
       ))}
       {ejercicios.length === 0 && (
-        <div className="col-span-full text-center py-12 text-slate-500 text-sm">
+        <div className="col-span-full text-center py-12 text-muted-foreground text-sm">
           No se encontraron ejercicios con los filtros seleccionados.
         </div>
       )}

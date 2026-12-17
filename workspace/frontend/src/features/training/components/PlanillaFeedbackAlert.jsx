@@ -11,14 +11,14 @@ export function PlanillaFeedbackAlert({ result, onDismiss }) {
     <div
       className={`p-3.5 rounded-xl border text-xs font-semibold ${
         isOk
-          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
+          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-700 dark:text-emerald-400'
           : 'bg-destructive/15 border-destructive/30 text-destructive'
       }`}
     >
       <HStack justify="between" align="center">
         <HStack align="center" className="gap-2">
           {isOk ? (
-            <CheckCircle2 className="size-4 shrink-0 text-emerald-400" />
+            <CheckCircle2 className="size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
           ) : (
             <AlertCircle className="size-4 shrink-0 text-destructive" />
           )}

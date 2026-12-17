@@ -11,7 +11,7 @@ export function MedicalAlertsCard({ alertas = [] }) {
       <CardHeader className="pb-3">
         <HStack justify="between" align="center" className="gap-2">
           <CardTitle className="text-sm font-black flex items-center gap-2 text-foreground">
-            <HeartPulse className="size-4 text-rose-400 shrink-0" />
+            <HeartPulse className="size-4 text-rose-700 dark:text-rose-400 shrink-0" />
             <span>Observaciones Médicas Activas</span>
           </CardTitle>
           <Link

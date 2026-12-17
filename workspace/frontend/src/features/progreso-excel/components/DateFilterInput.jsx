@@ -41,8 +41,8 @@ export function DateFilterInput({ id, label, valueDmy, onChangeDmy }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-xs font-semibold text-slate-400">
-        {label} <span className="text-[11px] text-slate-500 font-normal">(dd/mm/yyyy)</span>
+      <label htmlFor={id} className="text-xs font-semibold text-muted-foreground">
+        {label} <span className="text-[11px] text-muted-foreground font-normal">(dd/mm/yyyy)</span>
       </label>
 
       <div className="relative flex items-center">
@@ -54,7 +54,7 @@ export function DateFilterInput({ id, label, valueDmy, onChangeDmy }) {
           placeholder="dd/mm/yyyy"
           value={valueDmy}
           onChange={handleTextChange}
-          className="w-full min-h-10 rounded-xl border border-slate-800 bg-slate-950 pl-3 pr-10 py-2 text-xs font-mono font-semibold text-white text-center placeholder:text-slate-500 focus:outline-none focus:border-primary"
+          className="w-full min-h-10 rounded-xl border border-border bg-background pl-3 pr-10 py-2 text-xs font-mono font-semibold text-foreground text-center placeholder:text-muted-foreground focus:outline-none focus:border-primary"
         />
 
         <button
@@ -62,7 +62,7 @@ export function DateFilterInput({ id, label, valueDmy, onChangeDmy }) {
           onClick={handleOpenCalendar}
           title={`Abrir calendario para ${label}`}
           aria-label={`Abrir calendario para ${label}`}
-          className="absolute right-2 flex size-7 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-primary transition cursor-pointer"
+          className="absolute right-2 flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-primary transition cursor-pointer"
         >
           <CalendarDays className="size-4" />
         </button>

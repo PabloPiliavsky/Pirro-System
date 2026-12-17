@@ -22,7 +22,7 @@ export function ProgresoKpiCards({ kpis }) {
       label: 'Récord de Peso (PR)',
       value: `${kpis.recordPesoKg} kg`,
       icon: Trophy,
-      accent: 'text-emerald-400',
+      accent: 'text-emerald-700 dark:text-emerald-400',
     },
     {
       label: 'Última Fecha',

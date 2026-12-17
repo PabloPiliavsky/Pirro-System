@@ -3,12 +3,12 @@ import { HStack } from '@/components/ui/HStack'
 
 export function EjercicioModalActions({ onClose, submitting, isFormValid }) {
   return (
-    <HStack justify="end" className="gap-3 pt-4 border-t border-slate-800">
+    <HStack justify="end" className="gap-3 pt-4 border-t border-border">
       <button
         type="button"
         onClick={onClose}
         disabled={submitting}
-        className="px-4 py-2 text-sm text-slate-400 hover:text-white transition cursor-pointer"
+        className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground transition cursor-pointer"
       >
         Cancelar
       </button>

@@ -37,7 +37,7 @@ export function AlumnoCustomDropdown({ alumnos, selectedAlumnoId, onSelectAlumno
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between bg-slate-950 border border-slate-800 hover:border-primary/60 hover:bg-slate-900 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-all text-left shadow-sm cursor-pointer"
+        className="w-full flex items-center justify-between bg-background border border-border hover:border-primary/60 hover:bg-card rounded-xl px-4 py-2.5 text-sm font-semibold text-foreground transition-all text-left shadow-sm cursor-pointer"
       >
         <span className="truncate">
           {selectedObj
@@ -45,14 +45,14 @@ export function AlumnoCustomDropdown({ alumnos, selectedAlumnoId, onSelectAlumno
             : '-- Seleccionar Alumno --'}
         </span>
         <ChevronDown
-          className={`size-4 text-slate-400 shrink-0 ml-2 transition-transform duration-200 ${
+          className={`size-4 text-muted-foreground shrink-0 ml-2 transition-transform duration-200 ${
             isOpen ? 'rotate-180 text-primary' : ''
           }`}
         />
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1.5 w-full bg-slate-950 border border-slate-800 rounded-xl shadow-2xl z-50 overflow-hidden max-h-72 overflow-y-auto divide-y divide-slate-800/80">
+        <div className="absolute top-full left-0 mt-1.5 w-full bg-background border border-border rounded-xl shadow-2xl z-50 overflow-hidden max-h-72 overflow-y-auto divide-y divide-border/80">
           {alumnos.map((a) => {
             const isSelected = Number(selectedAlumnoId) === Number(a.id_persona)
             return (
@@ -66,7 +66,7 @@ export function AlumnoCustomDropdown({ alumnos, selectedAlumnoId, onSelectAlumno
                 className={`w-full px-4 py-3 flex items-center justify-between text-left text-sm transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-primary/15 text-primary font-bold'
-                    : 'text-slate-200 hover:bg-slate-900 hover:text-primary font-medium'
+                    : 'text-foreground hover:bg-card hover:text-primary font-medium'
                 }`}
               >
                 <div className="flex flex-col min-w-0 pr-2">
@@ -74,7 +74,7 @@ export function AlumnoCustomDropdown({ alumnos, selectedAlumnoId, onSelectAlumno
                     {a.nombre_completo} {!a.estado ? '(Inactivo)' : ''}
                   </span>
                   {a.gimnasio?.nombre && (
-                    <span className="text-xs text-slate-500 font-normal truncate mt-0.5">
+                    <span className="text-xs text-muted-foreground font-normal truncate mt-0.5">
                       {a.gimnasio.nombre}
                     </span>
                   )}

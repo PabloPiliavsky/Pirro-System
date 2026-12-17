@@ -11,7 +11,7 @@ export function AlumnoFormBasicFields({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-xs font-medium text-foreground mb-1">
-            Nombre <span className="text-red-400">*</span>
+            Nombre <span className="text-red-700 dark:text-red-400">*</span>
           </label>
           <input
             type="text"
@@ -24,7 +24,7 @@ export function AlumnoFormBasicFields({
         </div>
         <div>
           <label className="block text-xs font-medium text-foreground mb-1">
-            Apellido <span className="text-red-400">*</span>
+            Apellido <span className="text-red-700 dark:text-red-400">*</span>
           </label>
           <input
             type="text"

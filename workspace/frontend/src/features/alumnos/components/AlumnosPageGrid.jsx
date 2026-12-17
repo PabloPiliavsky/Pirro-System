@@ -16,7 +16,7 @@ export function AlumnosPageGrid({
 
   if (error) {
     return (
-      <div className="p-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl text-center text-sm">
+      <div className="p-4 bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 rounded-xl text-center text-sm">
         {error}
       </div>
     )

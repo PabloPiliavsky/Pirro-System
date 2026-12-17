@@ -21,7 +21,7 @@ export function AlumnoPerfilPage() {
 
   if (error || !perfil) {
     return (
-      <div className="p-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl text-center text-sm m-4">
+      <div className="p-4 bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 rounded-xl text-center text-sm m-4">
         {error || 'No se encontró la ficha del alumno'}
       </div>
     )

@@ -12,7 +12,7 @@ export function SerieCellButton({ numeroSerie, repeticionesObjetivo, completedSe
       onClick={() => onSelect(numeroSerie)}
       className={`min-h-12 min-w-16 flex-1 px-2 py-1.5 rounded-xl border text-center transition-all cursor-pointer select-none active:scale-95 ${
         isCompleted
-          ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400 font-semibold shadow-sm'
+          ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-700 dark:text-emerald-400 font-semibold shadow-sm'
           : 'bg-muted/30 hover:bg-muted/60 border-border text-foreground'
       }`}
     >
@@ -21,7 +21,7 @@ export function SerieCellButton({ numeroSerie, repeticionesObjetivo, completedSe
           <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
             S{numeroSerie}
           </span>
-          {isCompleted && <Check className="size-3 text-emerald-400" />}
+          {isCompleted && <Check className="size-3 text-emerald-700 dark:text-emerald-400" />}
         </HStack>
         <span className="text-xs font-bold leading-tight">
           {isCompleted

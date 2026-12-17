@@ -8,13 +8,13 @@ export function NewEquipamientoInlineForm({
   creatingEq,
 }) {
   return (
-    <HStack className="p-3 mb-2 bg-slate-950/80 border border-slate-800 rounded-lg gap-2">
+    <HStack className="p-3 mb-2 bg-background/80 border border-border rounded-lg gap-2">
       <input
         type="text"
         value={newEqName}
         onChange={(e) => onNameChange(e.target.value)}
         placeholder="Nombre de la nueva máquina o accesorio..."
-        className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-primary"
+        className="flex-1 bg-card border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
       />
       <button
         type="button"
