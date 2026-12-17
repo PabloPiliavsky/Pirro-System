@@ -26,7 +26,7 @@ export function OfflineStatusBanner() {
       role="status"
       aria-live="polite"
       data-testid="offline-status-banner"
-      className="sticky top-0 z-50 w-full bg-amber-500/15 border-b border-amber-500/30 backdrop-blur px-4 py-2 text-center text-xs font-semibold text-amber-300 flex items-center justify-center gap-2"
+      className="sticky top-0 z-50 w-full bg-amber-500/15 border-b border-amber-500/30 backdrop-blur px-4 py-2 text-center text-xs font-semibold text-amber-700 dark:text-amber-300 flex items-center justify-center gap-2"
     >
       <WifiOff className="size-3.5 shrink-0" />
       <span>Sin conexión a internet. Tus borradores locales siguen guardados en el dispositivo.</span>

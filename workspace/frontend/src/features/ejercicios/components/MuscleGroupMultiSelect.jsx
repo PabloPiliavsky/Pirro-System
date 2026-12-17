@@ -18,7 +18,7 @@ export function MuscleGroupMultiSelect({ selectedMuscles = [], onToggleMuscle })
   return (
     <div>
       <label className="block text-xs font-semibold text-foreground/85 uppercase mb-1">
-        Grupos Musculares Afectados <span className="text-red-400 font-bold">*</span> (Selecciona al menos uno)
+        Grupos Musculares Afectados <span className="text-red-700 dark:text-red-400 font-bold">*</span> (Selecciona al menos uno)
       </label>
       <div className="grid grid-cols-2 gap-1.5 p-2 bg-background border border-border rounded-lg max-h-36 overflow-y-auto">
         {CANONICAL_MUSCLES.map((muscle) => {

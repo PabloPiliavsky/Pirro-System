@@ -21,7 +21,7 @@ export function GimnasioFormModal({
         <GimnasioModalHeader isEditing={Boolean(gimnasio)} onClose={onClose} />
 
         {form.errorMsg && (
-          <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-lg">
+          <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 text-sm rounded-lg">
             {form.errorMsg}
           </div>
         )}

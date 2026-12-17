@@ -43,6 +43,7 @@ export function FilterCustomSelect({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
+        title={selectedOpt ? selectedOpt.label : ''}
         className="w-full min-h-10 flex items-center justify-between bg-background border border-border hover:border-primary/60 hover:bg-secondary/40 rounded-xl px-3 py-2 text-xs font-semibold text-foreground transition-all shadow-sm cursor-pointer"
       >
         <span className="flex-1 text-center truncate">
@@ -63,6 +64,7 @@ export function FilterCustomSelect({
               <button
                 key={opt.value}
                 type="button"
+                title={opt.label}
                 onClick={() => {
                   onChange(String(opt.value))
                   setIsOpen(false)

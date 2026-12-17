@@ -17,12 +17,12 @@ export function GimnasioFormFields({
   return (
     <>
       <p className="text-[11px] text-muted-foreground">
-        Los campos marcados con <span className="text-red-400 font-bold">*</span> son obligatorios.
+        Los campos marcados con <span className="text-red-700 dark:text-red-400 font-bold">*</span> son obligatorios.
       </p>
 
       <VStack>
         <label className="block text-xs font-semibold text-foreground/85 uppercase mb-1">
-          Nombre de la sede <span className="text-red-400 font-bold">*</span>
+          Nombre de la sede <span className="text-red-700 dark:text-red-400 font-bold">*</span>
         </label>
         <input
           type="text"

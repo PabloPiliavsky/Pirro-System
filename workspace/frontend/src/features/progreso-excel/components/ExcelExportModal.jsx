@@ -66,7 +66,7 @@ export function ExcelExportModal({ isOpen, onClose, alumno, onConfirmExport, has
         <VStack className="gap-3">
           <HStack justify="between" align="center" className="border-b border-border pb-2.5">
             <HStack align="center" className="gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+              <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
                 <FileSpreadsheet className="size-5" />
               </div>
               <VStack className="gap-0">

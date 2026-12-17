@@ -74,7 +74,7 @@ export function GuardarPlantillaModal({
       <VStack className="bg-card border border-border rounded-2xl w-full max-w-md p-5 shadow-2xl gap-4">
         <HStack justify="between" align="center">
           <HStack align="center" className="gap-2">
-            <Star className="size-4 text-amber-400" />
+            <Star className="size-4 text-amber-700 dark:text-amber-400" />
             <h3 className="text-base font-black text-foreground">Guardar como Plantilla</h3>
           </HStack>
           <button
@@ -88,7 +88,7 @@ export function GuardarPlantillaModal({
         </HStack>
 
         {errorMsg && (
-          <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-2.5 text-xs text-red-400">
+          <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-2.5 text-xs text-red-700 dark:text-red-400">
             {errorMsg}
           </div>
         )}

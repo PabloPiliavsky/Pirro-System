@@ -24,7 +24,7 @@ export function AlumnoCardContactActions({ alumno, onVerFicha }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 transition-all cursor-pointer active:scale-95 flex items-center gap-1"
+          className="px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 transition-all cursor-pointer active:scale-95 flex items-center gap-1"
           title="Contactar por WhatsApp"
         >
           💬 WhatsApp

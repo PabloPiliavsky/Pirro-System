@@ -48,13 +48,13 @@ export function CatalogoItemRow({ ejercicio, gimnasio, ejerciciosDia = [], onAgr
             {ejercicio.grupo_muscular}
           </span>
           {cantidadEnDia > 0 && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400">
               ✓ En rutina ({cantidadEnDia})
             </span>
           )}
         </div>
         {eqStatus.advertencia && (
-          <p className="text-[11px] font-medium text-amber-400 flex items-center gap-1">
+          <p className="text-[11px] font-medium text-amber-700 dark:text-amber-400 flex items-center gap-1">
             {eqStatus.mensaje}
           </p>
         )}

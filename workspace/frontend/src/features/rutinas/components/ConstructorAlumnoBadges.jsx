@@ -18,7 +18,7 @@ export function ConstructorAlumnoBadges({ alumno, onAbrirFicha }) {
       </div>
 
       {alumno.salud_enfermedades && (
-        <span className="bg-amber-500/10 border border-amber-500/20 text-amber-400 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+        <span className="bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
           <span>⚠️</span> Ficha médica
         </span>
       )}

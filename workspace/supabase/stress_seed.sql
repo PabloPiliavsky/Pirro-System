@@ -227,16 +227,17 @@ BEGIN
       )
       ON CONFLICT (id) DO NOTHING;
 
-      -- 10 series por sesión (2 ejercicios x 5 series o 5 ejercicios x 2 series)
+      -- 10 series por sesión (5 ejercicios x 2 series) con IDs determinísticos (idempotente)
       FOR v_k IN 1..5 LOOP
         v_ej_id := 1000 + 1 + (((v_i + ((v_s - 1) % 3 + 1) * 5 + v_k * 3) % 74));
         INSERT INTO public.detalle_series (
-          id_registro_rutina, id_ejercicio, numero_serie,
+          id, id_registro_rutina, id_ejercicio, numero_serie,
           repeticiones_objetivo, repeticiones_realizadas, peso_utilizado, comentario_alumno
         )
         VALUES
-          (v_reg_id, v_ej_id, 1, '8-10', 10, 25 + (v_k * 5) + ((v_sessions_count - v_s) * 0.5), NULL),
-          (v_reg_id, v_ej_id, 2, '8-10', 9, 27.5 + (v_k * 5) + ((v_sessions_count - v_s) * 0.5), NULL);
+          ((v_reg_id * 10) + ((v_k - 1) * 2) + 1, v_reg_id, v_ej_id, 1, '8-10', 10, 25 + (v_k * 5) + ((v_sessions_count - v_s) * 0.5), NULL),
+          ((v_reg_id * 10) + ((v_k - 1) * 2) + 2, v_reg_id, v_ej_id, 2, '8-10', 9, 27.5 + (v_k * 5) + ((v_sessions_count - v_s) * 0.5), NULL)
+        ON CONFLICT (id) DO NOTHING;
       END LOOP;
     END LOOP;
 

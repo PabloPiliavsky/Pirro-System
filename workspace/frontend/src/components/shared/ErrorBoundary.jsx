@@ -37,7 +37,7 @@ export class ErrorBoundary extends Component {
           className="min-h-screen flex items-center justify-center bg-background text-foreground p-6"
         >
           <div className="max-w-md w-full rounded-2xl border border-border bg-card p-6 text-center shadow-lg space-y-4">
-            <div className="mx-auto size-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
+            <div className="mx-auto size-12 rounded-2xl bg-rose-500/15 text-rose-700 dark:text-rose-400 flex items-center justify-center">
               <AlertTriangle className="size-6" />
             </div>
             <div className="space-y-1">

@@ -82,7 +82,7 @@ export function ProgresoSesionesView({ sesionesFiltradas }) {
                           {grupo.series.map((ser) => (
                             <span
                               key={ser.id || ser.numero_serie}
-                              className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-xs font-mono font-bold text-emerald-400"
+                              className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400"
                             >
                               S{ser.numero_serie}: {ser.repeticiones_realizadas}r × {ser.peso_utilizado}kg
                             </span>

@@ -30,7 +30,7 @@ self.addEventListener('fetch', (event) => {
   // Solo cachear recursos del mismo origen (nunca interceptar Supabase ni APIs externas)
   if (url.origin !== self.location.origin) return
 
-  // Assets inmutables de Vite (/assets/*): Cache-First
+  // Assets inmutables de Vite (/assets/*): Cache-First con event.waitUntil
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
       caches.match(request).then((cached) => {
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
         return fetch(request).then((response) => {
           if (response.ok) {
             const clone = response.clone()
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)))
           }
           return response
         })
@@ -47,10 +47,18 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Navegación SPA: Network-First con fallback a '/' cacheado
+  // Navegación SPA: Network-First actualizando '/' en caché, con fallback offline a '/'
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() => caches.match('/'))
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const clone = response.clone()
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put('/', clone)))
+          }
+          return response
+        })
+        .catch(() => caches.match('/'))
     )
   }
 })

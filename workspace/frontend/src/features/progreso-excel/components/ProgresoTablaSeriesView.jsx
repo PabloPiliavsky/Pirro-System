@@ -37,7 +37,7 @@ export function ProgresoTablaSeriesView({ seriesPlanas }) {
                   <td className="py-2 px-2.5 font-mono font-bold text-foreground">
                     {row.repeticiones_realizadas}
                   </td>
-                  <td className="py-2 px-2.5 font-mono font-black text-emerald-400">
+                  <td className="py-2 px-2.5 font-mono font-black text-emerald-700 dark:text-emerald-400">
                     {row.peso_utilizado} kg
                   </td>
                   <td className="py-2 px-3 text-muted-foreground italic">

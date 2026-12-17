@@ -13,7 +13,7 @@ export function EjercicioCardActions({ ejercicio, onEdit, onDelete }) {
       {ejercicio.estado && (
         <button
           onClick={() => onDelete(ejercicio.id)}
-          className="px-3 py-1.5 text-xs font-medium text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-lg transition cursor-pointer"
+          className="px-3 py-1.5 text-xs font-medium text-red-700 dark:text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-lg transition cursor-pointer"
         >
           Dar de baja
         </button>

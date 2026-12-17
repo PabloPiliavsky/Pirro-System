@@ -17,19 +17,19 @@ export function EjercicioFormModal({ ejercicio, equipamientoList, onClose, onSav
         <EjercicioModalHeader isEditing={Boolean(ejercicio)} onClose={onClose} />
 
         {form.errorMsg && (
-          <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-lg">
+          <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 text-sm rounded-lg">
             {form.errorMsg}
           </div>
         )}
 
         <form onSubmit={form.handleSubmit} className="flex-1 overflow-y-auto py-4 space-y-4">
           <p className="text-[11px] text-muted-foreground">
-            Los campos marcados con <span className="text-red-400 font-bold">*</span> son obligatorios.
+            Los campos marcados con <span className="text-red-700 dark:text-red-400 font-bold">*</span> son obligatorios.
           </p>
 
           <VStack>
             <label className="block text-xs font-semibold text-foreground/85 uppercase mb-1">
-              Nombre del ejercicio <span className="text-red-400 font-bold">*</span>
+              Nombre del ejercicio <span className="text-red-700 dark:text-red-400 font-bold">*</span>
             </label>
             <input
               type="text"

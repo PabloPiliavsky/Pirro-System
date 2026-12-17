@@ -33,7 +33,7 @@ export function AntropometriaHistoryList({
               <td className="py-2 px-2.5 font-mono font-bold text-foreground">{m.peso_kg} kg</td>
               <td className="py-2 px-2.5 font-mono text-foreground/85">{m.altura_cm} cm</td>
               {showImc && (
-                <td className="py-2 px-2.5 font-mono font-bold text-emerald-400">
+                <td className="py-2 px-2.5 font-mono font-bold text-emerald-700 dark:text-emerald-400">
                   {m.imc ?? '—'}
                 </td>
               )}
@@ -47,7 +47,7 @@ export function AntropometriaHistoryList({
                     type="button"
                     aria-label={`Eliminar medición del ${m.fecha_label}`}
                     onClick={() => onDelete(m.id)}
-                    className="rounded-lg p-1.5 text-muted-foreground hover:bg-red-500/15 hover:text-red-400 transition cursor-pointer"
+                    className="rounded-lg p-1.5 text-muted-foreground hover:bg-red-500/15 hover:text-red-700 dark:text-red-400 transition cursor-pointer"
                   >
                     <Trash2 className="size-3.5" />
                   </button>

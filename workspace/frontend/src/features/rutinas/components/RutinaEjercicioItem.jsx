@@ -48,7 +48,7 @@ export function RutinaEjercicioItem({
               {ej.grupo_muscular}
             </span>
             {statusEq.advertencia && (
-              <span className="text-[11px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md flex items-center gap-1">
+              <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md flex items-center gap-1">
                 {statusEq.mensaje}
               </span>
             )}

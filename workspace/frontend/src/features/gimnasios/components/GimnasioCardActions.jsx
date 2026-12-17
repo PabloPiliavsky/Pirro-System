@@ -6,12 +6,12 @@ export function GimnasioCardActions({ gimnasio, onEdit, onDelete, onReactivate }
   const estadoConfig = isActivo
     ? {
         label: 'Dar de baja',
-        style: 'text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20',
+        style: 'text-red-700 dark:text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20',
         action: () => onDelete(gimnasio.id),
       }
     : {
         label: 'Dar de alta',
-        style: 'text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20',
+        style: 'text-emerald-700 dark:text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20',
         action: () => onReactivate?.(gimnasio),
       }
 

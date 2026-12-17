@@ -32,7 +32,7 @@ export function EjercicioImageField({
       {urlImagen ? (
         <div className="relative rounded-xl overflow-hidden border border-border bg-background">
           {previewBroken ? (
-            <div className="p-4 text-center text-xs text-amber-400">
+            <div className="p-4 text-center text-xs text-amber-700 dark:text-amber-400">
               No se pudo cargar la vista previa de esta URL. Verificá el enlace o subí otra imagen.
             </div>
           ) : (
@@ -85,7 +85,7 @@ export function EjercicioImageField({
       </HStack>
 
       {imageError && (
-        <p role="alert" className="text-xs text-red-400 font-medium">
+        <p role="alert" className="text-xs text-red-700 dark:text-red-400 font-medium">
           {imageError}
         </p>
       )}

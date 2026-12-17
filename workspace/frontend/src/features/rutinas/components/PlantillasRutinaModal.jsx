@@ -218,13 +218,13 @@ export function PlantillasRutinaModal({
                     >
                       <div className="space-y-1 min-w-0">
                         <HStack align="center" className="gap-1.5 flex-wrap">
-                          {p.es_favorita && <Star className="size-3.5 text-amber-400 fill-amber-400 shrink-0" />}
+                          {p.es_favorita && <Star className="size-3.5 text-amber-700 dark:text-amber-400 fill-amber-400 shrink-0" />}
                           <span className="text-sm font-bold text-foreground">{p.nombre}</span>
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-secondary text-muted-foreground">
                             {(p.ejercicios || []).length} ejercicios
                           </span>
                           {warnings > 0 && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400">
                               <AlertTriangle className="size-3" />
                               {warnings} alerta{warnings > 1 ? 's' : ''} equipo
                             </span>
@@ -255,7 +255,7 @@ export function PlantillasRutinaModal({
                             setConfirmDeleteTarget(p)
                           }}
                           aria-label={`Eliminar plantilla ${p.nombre}`}
-                          className="p-2 rounded-lg border border-border text-muted-foreground hover:text-red-400 hover:border-red-500/40 cursor-pointer"
+                          className="p-2 rounded-lg border border-border text-muted-foreground hover:text-red-700 dark:text-red-400 hover:border-red-500/40 cursor-pointer"
                         >
                           <Trash2 className="size-3.5" />
                         </button>
@@ -307,7 +307,7 @@ export function PlantillasRutinaModal({
                             {(r.ejercicios || []).length} ejercicios
                           </span>
                           {warnings > 0 && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400">
                               <AlertTriangle className="size-3" />
                               {warnings} alerta{warnings > 1 ? 's' : ''} equipo
                             </span>
@@ -350,7 +350,7 @@ export function PlantillasRutinaModal({
               </p>
             </VStack>
             {deleteError && (
-              <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-2 text-xs text-red-400">
+              <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-2 text-xs text-red-700 dark:text-red-400">
                 {deleteError}
               </div>
             )}

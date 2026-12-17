@@ -37,7 +37,7 @@ export function RestTimerFloatingBar({ timer }) {
         <HStack justify="between" align="center" className="gap-2 flex-wrap">
           <HStack align="center" className="gap-2">
             {timer.status === 'finished' ? (
-              <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
             ) : (
               <Timer className="size-4 text-primary shrink-0" />
             )}
@@ -55,7 +55,7 @@ export function RestTimerFloatingBar({ timer }) {
                 timer.status === 'running'
                   ? 'bg-primary/15 text-primary'
                   : timer.status === 'finished'
-                  ? 'bg-emerald-500/20 text-emerald-400'
+                  ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-400'
                   : 'bg-secondary text-foreground'
               }`}
             >

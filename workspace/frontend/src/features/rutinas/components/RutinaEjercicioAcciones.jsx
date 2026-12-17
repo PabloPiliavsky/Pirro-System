@@ -26,7 +26,7 @@ export function RutinaEjercicioAcciones({ index, total, onMover, onEliminar }) {
         type="button"
         onClick={() => onEliminar(index)}
         title="Quitar de la rutina"
-        className="w-8 h-8 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 flex items-center justify-center transition-all cursor-pointer active:scale-95 text-xs shadow-xs"
+        className="w-8 h-8 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 border border-red-500/20 flex items-center justify-center transition-all cursor-pointer active:scale-95 text-xs shadow-xs"
       >
         🗑️
       </button>

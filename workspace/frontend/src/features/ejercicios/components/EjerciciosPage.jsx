@@ -65,7 +65,7 @@ export function EjerciciosPage() {
       />
 
       {error && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-sm">
+        <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 rounded-xl text-sm">
           {error}
         </div>
       )}

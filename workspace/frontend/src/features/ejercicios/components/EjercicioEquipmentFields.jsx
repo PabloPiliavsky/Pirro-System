@@ -30,7 +30,7 @@ export function EjercicioEquipmentFields({
       {requiereEq && (
         <VStack>
           <label className="block text-xs font-semibold text-foreground/85 uppercase mb-1">
-            Equipamiento Requerido <span className="text-red-400 font-bold">*</span>
+            Equipamiento Requerido <span className="text-red-700 dark:text-red-400 font-bold">*</span>
           </label>
           <select
             value={idEqRequerido}
